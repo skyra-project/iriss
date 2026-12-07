@@ -2,7 +2,7 @@
 #    Base Stage    #
 # ================ #
 
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 
 WORKDIR /usr/src/app
 
@@ -11,7 +11,8 @@ ENV CI=true
 ENV LOG_LEVEL=info
 ENV FORCE_COLOR=true
 
-RUN apk add --no-cache dumb-init
+RUN apk add --no-cache dumb-init \
+ && npm install -g yarn@1
 
 COPY --chown=node:node yarn.lock .
 COPY --chown=node:node package.json .
