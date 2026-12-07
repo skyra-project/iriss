@@ -37,6 +37,17 @@ RUN yarn install --immutable \
  && yarn run build
 
 # ================ #
+#   Migrate Stage  #
+# ================ #
+
+# Applies pending migrations to DATABASE_URL, using the Prisma CLI the runner drops.
+FROM builder AS migrate
+
+USER node
+
+CMD [ "yarn", "prisma", "migrate", "deploy" ]
+
+# ================ #
 #   Runner Stage   #
 # ================ #
 
