@@ -11,6 +11,7 @@ on:
       - 'Dockerfile'
       - '.github/workflows/continuous-delivery.yml'
       - 'package.json'
+      - 'yarn.lock'
 
 jobs:
   PublishIris:
@@ -33,7 +34,9 @@ jobs:
           push: true
           context: .
           target: runner
-          tags: ghcr.io/skyra-project/iriss:latest
+          tags: |
+            ghcr.io/skyra-project/iriss:latest
+            ghcr.io/skyra-project/iriss:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Build and push Iris migrate Docker image
