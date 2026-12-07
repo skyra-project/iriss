@@ -56,7 +56,7 @@
 		"oxlint": "^1.96.0",
 		"oxlint-tsgolint": "^7.0.2009",
 		"prisma": "^6.6.0",
-		"typescript": "~5.4.5"
+		"typescript": "~6.0.3"
 	},
 	"resolutions": {
 		"ansi-regex": "^5.0.1",
