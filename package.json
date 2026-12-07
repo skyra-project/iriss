@@ -16,8 +16,8 @@
 		"watch": "tsc -b src -w",
 		"prisma:generate": "yarn prisma generate",
 		"start": "node --enable-source-maps dist/main.js",
-		"test": "eslint --ext ts src",
-		"lint": "eslint --fix --ext ts src",
+		"test": "oxlint --type-aware src",
+		"lint": "oxlint --type-aware --fix src",
 		"format": "prettier --write --log-level=warn \"src/**/*.{js,ts,json}\"",
 		"update": "yarn upgrade-interactive"
 	},
@@ -45,18 +45,15 @@
 	"devDependencies": {
 		"@commitlint/cli": "^20.1.0",
 		"@commitlint/config-conventional": "^20.0.0",
-		"@sapphire/eslint-config": "^5.0.5",
 		"@sapphire/prettier-config": "^2.0.0",
 		"@sapphire/ts-config": "^5.0.1",
 		"@types/gradient-string": "^1.1.6",
 		"@types/node": "^24.10.1",
-		"@typescript-eslint/eslint-plugin": "^7.13.1",
-		"@typescript-eslint/parser": "^7.13.1",
 		"cz-conventional-changelog": "^3.3.0",
-		"eslint": "^8.57.1",
-		"eslint-config-prettier": "^10.1.2",
-		"eslint-plugin-prettier": "^5.2.6",
+		"eslint-config-neon": "^0.5.4",
 		"lint-staged": "^16.0.0",
+		"oxlint": "^1.96.0",
+		"oxlint-tsgolint": "^7.0.2009",
 		"prettier": "^3.5.3",
 		"prisma": "^6.6.0",
 		"typescript": "~5.4.5"
@@ -76,7 +73,7 @@
 	},
 	"lint-staged": {
 		"*": "prettier --ignore-unknown --write",
-		"*.{mjs,js,ts}": "eslint --fix --ext mjs,js,ts"
+		"*.{mjs,js,ts}": "yarn oxlint --type-aware --fix"
 	},
 	"config": {
 		"commitizen": {
@@ -84,12 +81,6 @@
 		}
 	},
 	"prettier": "@sapphire/prettier-config",
-	"eslintConfig": {
-		"extends": "@sapphire",
-		"rules": {
-			"@typescript-eslint/no-base-to-string": "off"
-		}
-	},
 	"packageManager": "yarn@4.9.0",
 	"volta": {
 		"node": "24.11.1"
