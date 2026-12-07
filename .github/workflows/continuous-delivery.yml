@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'src/**'
+      - 'prisma/**'
       - 'Dockerfile'
       - '.github/workflows/continuous-delivery.yml'
       - 'package.json'
@@ -31,4 +32,17 @@ jobs:
         with:
           push: true
           context: .
+          target: runner
           tags: ghcr.io/skyra-project/iriss:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Build and push Iris migrate Docker image
+        uses: docker/build-push-action@v6.15.0
+        with:
+          push: true
+          context: .
+          target: migrate
+          tags: |
+            ghcr.io/skyra-project/iriss-migrate:latest
+            ghcr.io/skyra-project/iriss-migrate:${{ github.sha }}
+          cache-from: type=gha
