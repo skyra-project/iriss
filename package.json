@@ -78,10 +78,10 @@
 		}
 	},
 	"engines": {
-		"node": ">=22.11.0"
+		"node": ">=26"
 	},
 	"volta": {
-		"node": "24.11.1"
+		"node": "26.14.0"
 	},
 	"packageManager": "yarn@4.9.0"
 }
