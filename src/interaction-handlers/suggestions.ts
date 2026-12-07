@@ -2,10 +2,9 @@ import { channelMention } from '@discordjs/builders';
 import type { Guild } from '@prisma/client';
 import { Result } from '@sapphire/result';
 import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedUserLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
+import { getSupportedUserLanguageT, type LocaleKey } from '@skyra/http-framework-i18n';
 import { ComponentType, MessageFlags, TextInputStyle, type APIMessage } from 'discord-api-types/v10';
 import type { IntegerString } from '#lib/common/types';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { has } from '#lib/utilities/command-permissions';
 import { Id, Status, makeCustomId, type Get, type Values } from '#lib/utilities/id-creator';
 import { useArchive, useThread } from '#lib/utilities/suggestion-utilities';
@@ -19,7 +18,7 @@ export class Handler extends InteractionHandler {
 
 		const canRun = await has(interaction, 'resolve');
 		if (!canRun) {
-			const content = resolveUserKey(interaction, LanguageKeys.InteractionHandlers.Suggestions.MissingResolvePermissions);
+			const content = getSupportedUserLanguageT(interaction)('interaction-handlers/suggestions:missingResolvePermissions');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -47,7 +46,7 @@ export class Handler extends InteractionHandler {
 			select: null
 		});
 
-		const header = t(LanguageKeys.InteractionHandlers.Suggestions.ArchiveSuccess);
+		const header = t('interaction-handlers/suggestions:archiveSuccess');
 		const value = result.unwrap();
 		const warnings = value.errors.length === 0 ? '' : `\n\n- ${value.errors.map((error) => t(error)).join('\n- ')}`;
 		const content = header + warnings;
@@ -56,7 +55,7 @@ export class Handler extends InteractionHandler {
 
 	private handleResolve(interaction: Interaction, id: IntegerString, status: Status) {
 		const t = getSupportedUserLanguageT(interaction);
-		const title = t(LanguageKeys.InteractionHandlers.Suggestions.ModalTitle, { id });
+		const title = t('interaction-handlers/suggestions:modalTitle', { id });
 		const information = this.getResolveModalInformation(status);
 		return interaction.showModal({
 			custom_id: makeCustomId(Id.SuggestionsModal, status, id),
@@ -79,24 +78,24 @@ export class Handler extends InteractionHandler {
 		});
 	}
 
-	private getResolveModalInformation(status: Status) {
+	private getResolveModalInformation(status: Status): { label: LocaleKey; placeholder: LocaleKey } {
 		switch (status) {
 			case Status.Accept: {
 				return {
-					label: LanguageKeys.InteractionHandlers.Suggestions.ModalFieldLabelAccept,
-					placeholder: LanguageKeys.InteractionHandlers.Suggestions.ModalFieldPlaceholderAccept
+					label: 'interaction-handlers/suggestions:modalFieldLabelAccept',
+					placeholder: 'interaction-handlers/suggestions:modalFieldPlaceholderAccept'
 				};
 			}
 			case Status.Consider: {
 				return {
-					label: LanguageKeys.InteractionHandlers.Suggestions.ModalFieldLabelConsider,
-					placeholder: LanguageKeys.InteractionHandlers.Suggestions.ModalFieldPlaceholderConsider
+					label: 'interaction-handlers/suggestions:modalFieldLabelConsider',
+					placeholder: 'interaction-handlers/suggestions:modalFieldPlaceholderConsider'
 				};
 			}
 			case Status.Deny: {
 				return {
-					label: LanguageKeys.InteractionHandlers.Suggestions.ModalFieldLabelDeny,
-					placeholder: LanguageKeys.InteractionHandlers.Suggestions.ModalFieldPlaceholderDeny
+					label: 'interaction-handlers/suggestions:modalFieldLabelDeny',
+					placeholder: 'interaction-handlers/suggestions:modalFieldPlaceholderDeny'
 				};
 			}
 		}
@@ -110,15 +109,16 @@ export class Handler extends InteractionHandler {
 	private async handleThread(interaction: InteractionHandler.ButtonInteraction, idString: string) {
 		const threadResult = await useThread(interaction, idString);
 		if (threadResult.isErr()) {
-			const content = resolveUserKey(interaction, threadResult.unwrapErr());
+			const content = getSupportedUserLanguageT(interaction)(threadResult.unwrapErr());
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		type MessageComponent = NonNullable<APIMessage['components']>[number];
 
+		const [row, ...rest] = interaction.message.components!;
 		const components: MessageComponent[] = [
-			{ type: ComponentType.ActionRow, components: interaction.message.components![0].components.slice(1) },
-			...interaction.message.components!.slice(1)
+			{ type: ComponentType.ActionRow, components: row.type === ComponentType.ActionRow ? row.components.slice(1) : [] },
+			...rest
 		];
 
 		const patchResult = await Result.fromAsync(
@@ -126,10 +126,9 @@ export class Handler extends InteractionHandler {
 		);
 
 		const t = getSupportedUserLanguageT(interaction);
-		const key = patchResult.match({
-			ok: () => LanguageKeys.InteractionHandlers.Suggestions.ThreadMessageUpdateSuccess,
-			err: () => LanguageKeys.InteractionHandlers.Suggestions.ThreadMessageUpdateFailure
-		});
+		const key = patchResult.isOk()
+			? 'interaction-handlers/suggestions:threadMessageUpdateSuccess'
+			: 'interaction-handlers/suggestions:threadMessageUpdateFailure';
 
 		const thread = threadResult.unwrap();
 		const header = t(key, { channel: channelMention(thread.thread.id) });

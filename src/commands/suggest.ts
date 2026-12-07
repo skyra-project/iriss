@@ -1,18 +1,15 @@
 import { Result } from '@sapphire/result';
 import { cutText, isNullishOrEmpty } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterMessageCommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, applyNameLocalizedBuilder, resolveUserKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, applyNameLocalizedBuilder, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { InteractionContextType, MessageFlags, PermissionFlagsBits, type RESTPostAPIChannelMessageJSONBody } from 'discord-api-types/v10';
 import { EmptyMentions } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { createSuggestion, getUserData, useEmbedContent, usePlainContent } from '#lib/utilities/suggestion-utilities';
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, LanguageKeys.Commands.Suggest.RootName, LanguageKeys.Commands.Suggest.RootDescription) //
-		.addStringOption((option) =>
-			applyLocalizedBuilder(option, LanguageKeys.Commands.Suggest.OptionsSuggestion).setMaxLength(2048).setRequired(true)
-		)
-		.addIntegerOption((option) => applyLocalizedBuilder(option, LanguageKeys.Commands.Suggest.OptionsId))
+	applyLocalizedBuilder(builder, 'commands/suggest:name', 'commands/suggest:description') //
+		.addStringOption((option) => applyLocalizedBuilder(option, 'commands/suggest:optionsSuggestion').setMaxLength(2048).setRequired(true))
+		.addIntegerOption((option) => applyLocalizedBuilder(option, 'commands/suggest:optionsId'))
 		.setContexts(InteractionContextType.Guild)
 )
 export class UserCommand extends Command {
@@ -23,14 +20,14 @@ export class UserCommand extends Command {
 	}
 
 	@RegisterMessageCommand((builder) =>
-		applyNameLocalizedBuilder(builder, LanguageKeys.Commands.Suggest.PostAsSuggestionName)
+		applyNameLocalizedBuilder(builder, 'commands/suggest:postAsSuggestionName')
 			.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 			.setContexts(InteractionContextType.Guild)
 	)
 	public messageContextRun(interaction: Command.MessageInteraction, options: TransformedArguments.Message) {
 		const input = options.message.content;
 		if (isNullishOrEmpty(input)) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.RePostNoContent);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:rePostNoContent');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -45,27 +42,27 @@ export class UserCommand extends Command {
 
 		// If the suggestion does not exist, return early:
 		if (suggestion === null) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.ModifyDoesNotExist);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyDoesNotExist');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		// If the suggestion was made by a different author, return early:
 		const userId = BigInt(interaction.user.id);
 		if (suggestion.authorId !== userId) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.ModifyMismatchingAuthor);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyMismatchingAuthor');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		// If the suggestion was archived, return early:
 		if (suggestion.archivedAt !== null) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.ModifyArchived);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyArchived');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		// If the suggestion was already replied to, its contents become immutable to avoid changing the contents after
 		// a decision. As such, return early:
 		if (suggestion.repliedAt !== null) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.ModifyReplied);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyReplied');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -77,11 +74,14 @@ export class UserCommand extends Command {
 
 		// If the settings were deleted or the channel not configured, everything becomes readonly. As such, return early:
 		if (!settings?.channel) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.NewNotConfigured);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:newNotConfigured');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
-		const response = await interaction.defer({ flags: MessageFlags.Ephemeral });
+		const deferred = await interaction.defer({ flags: MessageFlags.Ephemeral });
+		if (deferred.isErr()) return deferred;
+
+		const response = deferred.unwrap();
 
 		const result = await Result.fromAsync(this.container.api.channels.getMessage(settings.channel.toString(), suggestion.messageId.toString()));
 		if (result.isErr()) {
@@ -90,7 +90,7 @@ export class UserCommand extends Command {
 				data: { archivedAt: new Date() }
 			});
 
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.ModifyMessageDeleted);
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyMessageDeleted');
 			return response.update({ content });
 		}
 
@@ -105,7 +105,7 @@ export class UserCommand extends Command {
 		}
 		await this.container.api.channels.editMessage(message.channel_id, message.id, data);
 
-		const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.ModifySuccess, { id });
+		const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifySuccess', { id });
 		return response.update({ content });
 	}
 }
