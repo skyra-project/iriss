@@ -12,14 +12,7 @@ import {
 	type Interaction,
 	type Interactions
 } from '@skyra/http-framework';
-import {
-	getSupportedLanguageT,
-	getSupportedUserLanguageT,
-	resolveKey,
-	resolveUserKey,
-	type TFunction,
-	type TypedT
-} from '@skyra/http-framework-i18n';
+import { getSupportedLanguageT, getSupportedUserLanguageT, type LocaleKey, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import {
 	ButtonStyle,
 	ChannelType,
@@ -32,7 +25,6 @@ import {
 } from 'discord-api-types/v10';
 import slug from 'limax';
 import { EmptyMentions, SuggestionStatusColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import type { Snowflake } from '#lib/types/discord.d.ts';
 import { ensure } from '#lib/utilities/assertions';
 import { Id, Status, getColor, makeCustomId, makeIntegerString } from '#lib/utilities/id-creator';
@@ -52,11 +44,14 @@ export async function createSuggestion(
 	const guildId = BigInt(interaction.guild_id!);
 	const settings = await container.prisma.guild.findUnique({ where: { id: guildId } });
 	if (!settings?.channel) {
-		const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.NewNotConfigured);
+		const content = getSupportedUserLanguageT(interaction)('commands/suggest:newNotConfigured');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 
-	const response = await interaction.defer({ flags: MessageFlags.Ephemeral });
+	const deferred = await interaction.defer({ flags: MessageFlags.Ephemeral });
+	if (deferred.isErr()) return deferred;
+
+	const response = deferred.unwrap();
 
 	const queue = suggestionQueues.ensure(guildId, () => new AsyncQueue());
 	await queue.wait();
@@ -66,7 +61,7 @@ export async function createSuggestion(
 	try {
 		const cooldown = await checkOrSetRateLimit(settings, interaction.user.id);
 		if (cooldown !== null) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.Cooldown, {
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:cooldown', {
 				time: time(millisecondsToSeconds(Date.now() + cooldown), TimestampStyles.LongTime)
 			});
 			return response.update({ content });
@@ -80,7 +75,7 @@ export async function createSuggestion(
 
 		const postResult = await Result.fromAsync(container.api.channels.createMessage(settings.channel.toString(), body));
 		if (postResult.isErr()) {
-			const content = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.NewFailedToSend, {
+			const content = getSupportedUserLanguageT(interaction)('commands/suggest:newFailedToSend', {
 				channel: channelMention(settings.channel.toString())
 			});
 			return response.update({ content });
@@ -110,7 +105,7 @@ export async function createSuggestion(
 		result.inspect((value) => value.memberAddResult.inspectErr((error) => errors.push(t(error)))).inspectErr((error) => errors.push(t(error)));
 	}
 
-	const header = resolveUserKey(interaction, LanguageKeys.Commands.Suggest.NewSuccess, { id });
+	const header = getSupportedUserLanguageT(interaction)('commands/suggest:newSuccess', { id });
 	const details = errors.length === 0 ? '' : `\n\n- ${errors.join('\n- ')}`;
 
 	const content = header + details;
@@ -126,7 +121,18 @@ export function getUserData(user: APIUser) {
 	} satisfies MessageUserData;
 }
 
-export type MessageData = LanguageKeys.Commands.Suggest.MessageData;
+// A type alias, not an interface: i18next's interpolation options need an index signature, which interfaces lack.
+export type MessageData = {
+	id: number;
+	timestamp: `<t:${bigint}>`;
+	user: {
+		id: string;
+		tag: string;
+		mention: `<@${string}>`;
+		avatar: string;
+	};
+	message: string;
+};
 export type MessageUserData = MessageData['user'];
 
 export async function checkOrSetRateLimit(settings: Guild, userId: string) {
@@ -172,7 +178,7 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 				type: ComponentType.Button,
 				custom_id: makeCustomId(Id.Suggestions, 'archive', id),
 				style: ButtonStyle.Danger,
-				label: t(LanguageKeys.Commands.Suggest.ComponentsArchive)
+				label: t('commands/suggest:componentsArchive')
 			}
 		]
 	};
@@ -181,7 +187,7 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 			type: ComponentType.Button,
 			custom_id: makeCustomId(Id.Suggestions, 'thread', id),
 			style: ButtonStyle.Primary,
-			label: t(LanguageKeys.Commands.Suggest.ComponentsCreateThread)
+			label: t('commands/suggest:componentsCreateThread')
 		});
 	}
 
@@ -193,19 +199,19 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 				type: ComponentType.Button,
 				custom_id: makeCustomId(Id.Suggestions, 'resolve', id, Status.Accept),
 				style: ButtonStyle.Success,
-				label: t(LanguageKeys.Commands.Suggest.ComponentsAccept)
+				label: t('commands/suggest:componentsAccept')
 			},
 			{
 				type: ComponentType.Button,
 				custom_id: makeCustomId(Id.Suggestions, 'resolve', id, Status.Consider),
 				style: ButtonStyle.Secondary,
-				label: t(LanguageKeys.Commands.Suggest.ComponentsConsider)
+				label: t('commands/suggest:componentsConsider')
 			},
 			{
 				type: ComponentType.Button,
 				custom_id: makeCustomId(Id.Suggestions, 'resolve', id, Status.Deny),
 				style: ButtonStyle.Danger,
-				label: t(LanguageKeys.Commands.Suggest.ComponentsDeny)
+				label: t('commands/suggest:componentsDeny')
 			}
 		);
 	} else {
@@ -216,9 +222,9 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 					type: ComponentType.StringSelect,
 					custom_id: makeCustomId(Id.Suggestions, 'resolve', id),
 					options: [
-						{ label: t(LanguageKeys.Commands.Suggest.ComponentsAccept), value: Status.Accept },
-						{ label: t(LanguageKeys.Commands.Suggest.ComponentsConsider), value: Status.Consider },
-						{ label: t(LanguageKeys.Commands.Suggest.ComponentsDeny), value: Status.Deny }
+						{ label: t('commands/suggest:componentsAccept'), value: Status.Accept },
+						{ label: t('commands/suggest:componentsConsider'), value: Status.Consider },
+						{ label: t('commands/suggest:componentsDeny'), value: Status.Deny }
 					]
 				}
 			]
@@ -229,7 +235,7 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 }
 
 function makeEmbedMessage(interaction: Interaction, data: MessageData): RESTPostAPIChannelMessageJSONBody {
-	const name = resolveKey(interaction, LanguageKeys.Commands.Suggest.NewMessageEmbedTitle, data);
+	const name = getSupportedLanguageT(interaction)('commands/suggest:newMessageEmbedTitle', data);
 	const embed = new EmbedBuilder()
 		.setColor(SuggestionStatusColors.Unresolved)
 		.setAuthor({ name, iconURL: data.user.avatar })
@@ -238,7 +244,7 @@ function makeEmbedMessage(interaction: Interaction, data: MessageData): RESTPost
 }
 
 function makeContentMessage(interaction: Interaction, data: MessageData): RESTPostAPIChannelMessageJSONBody {
-	const content = resolveKey(interaction, LanguageKeys.Commands.Suggest.NewMessageContent, data);
+	const content = getSupportedLanguageT(interaction)('commands/suggest:newMessageContent', data);
 	return { content };
 }
 
@@ -281,7 +287,7 @@ const useReactionsOk = [
 
 const useReactionsErr = [ErrorCodes.UnknownEmoji] as const;
 
-export async function useReactions(t: TFunction, settings: Guild, message: APIMessage): Promise<Result<unknown, string>> {
+export async function useReactions(t: LocaleTFunction, settings: Guild, message: APIMessage): Promise<Result<unknown, string>> {
 	const failed: string[] = [];
 	const removed: string[] = [];
 	for (const reaction of settings.reactions) {
@@ -312,13 +318,13 @@ export async function useReactions(t: TFunction, settings: Guild, message: APIMe
 	}
 
 	if (!failed.length) return ok();
-	if (!removed.length) return err(t(LanguageKeys.Commands.Suggest.ReactionsFailed, { failed }));
+	if (!removed.length) return err(t('commands/suggest:reactionsFailed', { failed }));
 
 	const passing = settings.reactions.filter((reaction) => !removed.includes(reaction));
 	await container.prisma.guild.update({ where: { id: settings.id }, data: { reactions: passing }, select: null });
 
 	return err(
-		t(LanguageKeys.Commands.Suggest.ReactionsFailedAndRemoved, {
+		t('commands/suggest:reactionsFailedAndRemoved', {
 			failed,
 			removed
 		})
@@ -343,7 +349,7 @@ export async function useThread(
 	interaction: Interactions.Any,
 	id: string | number,
 	options: useThread.Options = {}
-): Promise<Result<{ thread: APIThreadChannel; memberAddResult: Result<void, TypedT> }, TypedT>> {
+): Promise<Result<{ thread: APIThreadChannel; memberAddResult: Result<void, LocaleKey> }, LocaleKey>> {
 	const message = options.message ?? ensure(getMessage(interaction));
 	const input = options.input ?? getOriginalContent(message);
 
@@ -352,11 +358,11 @@ export async function useThread(
 		container.api.channels.createThread(message.channel_id, { type: ChannelType.PublicThread, name }, message.id)
 	);
 
-	if (threadCreationResult.isErr()) return err(LanguageKeys.InteractionHandlers.Suggestions.ThreadChannelCreationFailure);
+	if (threadCreationResult.isErr()) return err('interaction-handlers/suggestions:threadChannelCreationFailure');
 
 	const thread = threadCreationResult.unwrap() as APIThreadChannel;
 	const result = await Result.fromAsync(container.api.threads.addMember(thread.id, interaction.user.id));
-	const memberAddResult = result.mapErr(() => LanguageKeys.InteractionHandlers.Suggestions.ThreadMemberAddFailure);
+	const memberAddResult = result.mapErr<LocaleKey>(() => 'interaction-handlers/suggestions:threadMemberAddFailure');
 
 	return ok({ thread, memberAddResult });
 }
@@ -373,7 +379,10 @@ function removeMaskedHyperlinks(input: string) {
 	return input.replaceAll(maskedLinkRegExp, '$1');
 }
 
-export async function useArchive(interaction: Interactions.Any, options: useArchive.Options = {}): Promise<Result<{ errors: TypedT[] }, TypedT>> {
+export async function useArchive(
+	interaction: Interactions.Any,
+	options: useArchive.Options = {}
+): Promise<Result<{ errors: LocaleKey[] }, LocaleKey>> {
 	const message = options.message ?? ensure(getMessage(interaction));
 
 	const settings = options.settings ?? ensure(await container.prisma.guild.findUnique({ where: { id: BigInt(getGuildId(interaction)) } }));
@@ -381,21 +390,21 @@ export async function useArchive(interaction: Interactions.Any, options: useArch
 	const channelId = message.channel_id;
 	const messageId = message.id;
 
-	const errors: TypedT[] = [];
+	const errors: LocaleKey[] = [];
 	if (message.thread) {
 		const result = await Result.fromAsync(container.api.channels.edit(message.thread.id, { archived: true }));
-		if (result.isErr()) errors.push(LanguageKeys.InteractionHandlers.Suggestions.ArchiveThreadFailure);
+		if (result.isErr()) errors.push('interaction-handlers/suggestions:archiveThreadFailure');
 	}
 
 	if (settings.removeReactions) {
 		const result = await Result.fromAsync(container.api.channels.deleteAllMessageReactions(message.channel_id, message.id));
-		if (result.isErr()) errors.push(LanguageKeys.InteractionHandlers.Suggestions.ReactionRemovalFailure);
+		if (result.isErr()) errors.push('interaction-handlers/suggestions:reactionRemovalFailure');
 	}
 
 	const messageUpdateResult = await Result.fromAsync(container.api.channels.editMessage(channelId, messageId, { components: [] }));
 	return messageUpdateResult.match({
 		ok: () => ok({ errors }),
-		err: () => err(LanguageKeys.InteractionHandlers.Suggestions.ArchiveMessageFailure)
+		err: () => err('interaction-handlers/suggestions:archiveMessageFailure')
 	});
 }
 
@@ -471,7 +480,7 @@ function useMessageUpdateContent(interaction: Interactions.Any, message: APIMess
 	input = usePlainContent(input);
 
 	const { user } = interaction;
-	const header = resolveKey(interaction, makeHeader(action), { tag: getTag(user), time: time() });
+	const header = getSupportedLanguageT(interaction)(makeHeader(action), { tag: getTag(user), time: time() });
 	const formattedHeader = `${bold(header)}:\n`;
 	const { content } = message;
 	if (settings.displayUpdateHistory) {
@@ -487,7 +496,7 @@ async function useMessageUpdateEmbed(interaction: Interactions.Any, message: API
 	input = await useEmbedContent(input, settings.id, settings.channel ?? ensure(interaction.channel?.id));
 
 	const { user } = interaction;
-	const header = resolveKey(interaction, makeHeader(action), { tag: getTag(user), time: time() });
+	const header = getSupportedLanguageT(interaction)(makeHeader(action), { tag: getTag(user), time: time() });
 	const [embed] = message.embeds;
 
 	const fields = settings.displayUpdateHistory //
@@ -501,10 +510,10 @@ async function useMessageUpdateEmbed(interaction: Interactions.Any, message: API
 function makeHeader(action: Status) {
 	switch (action) {
 		case Status.Accept:
-			return LanguageKeys.InteractionHandlers.SuggestionsModals.ContentAccepted;
+			return 'interaction-handlers/suggestions-modals:contentAccepted';
 		case Status.Consider:
-			return LanguageKeys.InteractionHandlers.SuggestionsModals.ContentConsidered;
+			return 'interaction-handlers/suggestions-modals:contentConsidered';
 		case Status.Deny:
-			return LanguageKeys.InteractionHandlers.SuggestionsModals.ContentDenied;
+			return 'interaction-handlers/suggestions-modals:contentDenied';
 	}
 }

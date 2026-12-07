@@ -4,39 +4,38 @@ import { Duration, Time } from '@sapphire/duration';
 import { err, ok, Result } from '@sapphire/result';
 import { isNullish, isNullishOrZero } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterSubcommand, type TransformedArguments } from '@skyra/http-framework';
-import {
-	applyLocalizedBuilder,
-	createSelectMenuChoiceName,
-	getSupportedUserLanguageT,
-	resolveUserKey,
-	type TFunction
-} from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedUserLanguageT, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import { ChannelType, InteractionContextType, MessageFlags, PermissionFlagsBits } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { getTextFormat, parse, type SerializedEmoji } from '#lib/utilities/serialized-emoji';
 
-const Root = LanguageKeys.Commands.Config;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/config:name', 'commands/config:description')
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
 		.setContexts(InteractionContextType.Guild)
 )
 export class UserCommand extends Command {
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.Edit)
-			.addBooleanOption((input) => applyLocalizedBuilder(input, Root.KeyAutoThread, Root.EditOptionsAutoThreadDescription))
-			.addBooleanOption((input) => applyLocalizedBuilder(input, Root.KeyButtons, Root.EditOptionsButtonsDescription))
+		applyLocalizedBuilder(builder, 'commands/config:edit')
+			.addBooleanOption((input) =>
+				applyLocalizedBuilder(input, 'commands/config:keyAutoThread', 'commands/config:editOptionsAutoThreadDescription')
+			)
+			.addBooleanOption((input) => applyLocalizedBuilder(input, 'commands/config:keyButtons', 'commands/config:editOptionsButtonsDescription'))
 			.addChannelOption((input) =>
-				applyLocalizedBuilder(input, Root.KeyChannel, Root.EditOptionsChannelDescription) //
+				applyLocalizedBuilder(input, 'commands/config:keyChannel', 'commands/config:editOptionsChannelDescription') //
 					.addChannelTypes(ChannelType.GuildText)
 			)
-			.addBooleanOption((input) => applyLocalizedBuilder(input, Root.KeyCompact, Root.EditOptionsCompactDescription))
-			.addStringOption((input) => applyLocalizedBuilder(input, Root.KeyCooldown, Root.EditOptionsCooldownDescription))
-			.addBooleanOption((input) => applyLocalizedBuilder(input, Root.KeyDisplayUpdateHistory, Root.EditOptionsDisplayUpdateHistoryDescription))
-			.addBooleanOption((input) => applyLocalizedBuilder(input, Root.KeyEmbed, Root.EditOptionsEmbedDescription))
-			.addStringOption((input) => applyLocalizedBuilder(input, Root.KeyReactions, Root.EditOptionsReactionsDescription))
-			.addBooleanOption((input) => applyLocalizedBuilder(input, Root.KeyRemoveReactions, Root.EditOptionsRemoveReactionsDescription))
+			.addBooleanOption((input) => applyLocalizedBuilder(input, 'commands/config:keyCompact', 'commands/config:editOptionsCompactDescription'))
+			.addStringOption((input) => applyLocalizedBuilder(input, 'commands/config:keyCooldown', 'commands/config:editOptionsCooldownDescription'))
+			.addBooleanOption((input) =>
+				applyLocalizedBuilder(input, 'commands/config:keyDisplayUpdateHistory', 'commands/config:editOptionsDisplayUpdateHistoryDescription')
+			)
+			.addBooleanOption((input) => applyLocalizedBuilder(input, 'commands/config:keyEmbed', 'commands/config:editOptionsEmbedDescription'))
+			.addStringOption((input) =>
+				applyLocalizedBuilder(input, 'commands/config:keyReactions', 'commands/config:editOptionsReactionsDescription')
+			)
+			.addBooleanOption((input) =>
+				applyLocalizedBuilder(input, 'commands/config:keyRemoveReactions', 'commands/config:editOptionsRemoveReactionsDescription')
+			)
 	)
 	public async runEdit(interaction: Command.ChatInputInteraction, options: EditOptions) {
 		const entries: [keyof Guild, Guild[keyof Guild]][] = [];
@@ -67,19 +66,19 @@ export class UserCommand extends Command {
 	}
 
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.Reset).addStringOption((input) =>
-			applyLocalizedBuilder(input, Root.ResetOptionsKey)
+		applyLocalizedBuilder(builder, 'commands/config:reset').addStringOption((input) =>
+			applyLocalizedBuilder(input, 'commands/config:resetOptionsKey')
 				.addChoices(
-					createSelectMenuChoiceName(Root.ResetOptionsKeyChoicesAll, { value: 'all' }),
-					createSelectMenuChoiceName(Root.KeyAutoThread, { value: 'auto-thread' }),
-					createSelectMenuChoiceName(Root.KeyButtons, { value: 'buttons' }),
-					createSelectMenuChoiceName(Root.KeyChannel, { value: 'channel' }),
-					createSelectMenuChoiceName(Root.KeyCompact, { value: 'compact' }),
-					createSelectMenuChoiceName(Root.KeyCooldown, { value: 'cooldown' }),
-					createSelectMenuChoiceName(Root.KeyDisplayUpdateHistory, { value: 'display-update-history' }),
-					createSelectMenuChoiceName(Root.KeyEmbed, { value: 'embed' }),
-					createSelectMenuChoiceName(Root.KeyReactions, { value: 'reactions' }),
-					createSelectMenuChoiceName(Root.KeyRemoveReactions, { value: 'remove-reactions' })
+					createSelectMenuChoiceName('commands/config:resetOptionsKeyChoicesAll', { value: 'all' }),
+					createSelectMenuChoiceName('commands/config:keyAutoThread', { value: 'auto-thread' }),
+					createSelectMenuChoiceName('commands/config:keyButtons', { value: 'buttons' }),
+					createSelectMenuChoiceName('commands/config:keyChannel', { value: 'channel' }),
+					createSelectMenuChoiceName('commands/config:keyCompact', { value: 'compact' }),
+					createSelectMenuChoiceName('commands/config:keyCooldown', { value: 'cooldown' }),
+					createSelectMenuChoiceName('commands/config:keyDisplayUpdateHistory', { value: 'display-update-history' }),
+					createSelectMenuChoiceName('commands/config:keyEmbed', { value: 'embed' }),
+					createSelectMenuChoiceName('commands/config:keyReactions', { value: 'reactions' }),
+					createSelectMenuChoiceName('commands/config:keyRemoveReactions', { value: 'remove-reactions' })
 				)
 				.setRequired(true)
 		)
@@ -121,7 +120,7 @@ export class UserCommand extends Command {
 		}
 	}
 
-	@RegisterSubcommand((builder) => applyLocalizedBuilder(builder, Root.View))
+	@RegisterSubcommand((builder) => applyLocalizedBuilder(builder, 'commands/config:view'))
 	public async runView(interaction: Command.ChatInputInteraction) {
 		const id = BigInt(interaction.guild_id!);
 		const settings = await this.container.prisma.guild.findUnique({ where: { id } });
@@ -134,9 +133,9 @@ export class UserCommand extends Command {
 		settings ??= {};
 
 		const t = getSupportedUserLanguageT(interaction);
-		const bool = [inlineCode(t(LanguageKeys.Shared.Disabled)), inlineCode(t(LanguageKeys.Shared.Enabled))];
+		const bool = [inlineCode(t('shared:disabled')), inlineCode(t('shared:enabled'))];
 
-		const channel = settings.channel ? channelMention(settings.channel.toString()) : inlineCode(t(LanguageKeys.Shared.Unset));
+		const channel = settings.channel ? channelMention(settings.channel.toString()) : inlineCode(t('shared:unset'));
 		const autoThread = bool[Number(settings.autoThread ?? false)];
 		const buttons = bool[Number(settings.buttons ?? true)];
 		const compact = bool[Number(settings.compact ?? false)];
@@ -145,9 +144,9 @@ export class UserCommand extends Command {
 		const embed = bool[Number(settings.embed ?? true)];
 		const reactions = settings.reactions?.length
 			? settings.reactions.map((reaction) => getTextFormat(reaction as SerializedEmoji)).join(' ')
-			: inlineCode(t(LanguageKeys.Shared.None));
+			: inlineCode(t('shared:none'));
 
-		return t(Root.ViewContent, {
+		return t('commands/config:viewContent', {
 			channel,
 			autoThread,
 			buttons,
@@ -159,8 +158,8 @@ export class UserCommand extends Command {
 		});
 	}
 
-	private getCooldownContent(t: TFunction, cooldown: number) {
-		if (isNullishOrZero(cooldown)) return t(LanguageKeys.Shared.None);
+	private getCooldownContent(t: LocaleTFunction, cooldown: number) {
+		if (isNullishOrZero(cooldown)) return t('shared:none');
 
 		const list = [] as string[];
 		for (const [ms, unit] of UserCommand.CooldownUnits) {
@@ -180,10 +179,10 @@ export class UserCommand extends Command {
 		);
 
 		const content = result.match({
-			ok: () => resolveUserKey(interaction, Root.EditSuccess),
+			ok: () => getSupportedUserLanguageT(interaction)('commands/config:editSuccess'),
 			err: (error) => {
 				this.container.logger.error(error);
-				return resolveUserKey(interaction, Root.EditFailure);
+				return getSupportedUserLanguageT(interaction)('commands/config:editFailure');
 			}
 		});
 
@@ -193,14 +192,14 @@ export class UserCommand extends Command {
 	private parseReactionsString(interaction: Command.ChatInputInteraction, input: string) {
 		const reactions = input.split(UserCommand.CooldownSeparator);
 		if (reactions.length > 3) {
-			return Result.err(resolveUserKey(interaction, Root.EditReactionsInvalidAmount));
+			return Result.err(getSupportedUserLanguageT(interaction)('commands/config:editReactionsInvalidAmount'));
 		}
 
 		const entries: string[] = [];
 		for (const reaction of reactions) {
 			const parsed = parse(reaction);
 			if (parsed === null) {
-				return err(resolveUserKey(interaction, Root.EditReactionsInvalidEmoji, { value: reaction }));
+				return err(getSupportedUserLanguageT(interaction)('commands/config:editReactionsInvalidEmoji', { value: reaction }));
 			}
 
 			entries.push(parsed);
@@ -212,10 +211,10 @@ export class UserCommand extends Command {
 	private parseCooldownString(interaction: Command.ChatInputInteraction, input: string) {
 		const { offset } = new Duration(input);
 		if (!Number.isInteger(offset)) {
-			return err(resolveUserKey(interaction, Root.EditCooldownInvalidDuration, { value: input }));
+			return err(getSupportedUserLanguageT(interaction)('commands/config:editCooldownInvalidDuration', { value: input }));
 		}
-		if (offset < Time.Second) return err(resolveUserKey(interaction, Root.EditCooldownDurationTooShort));
-		if (offset > Time.Hour * 6) return err(resolveUserKey(interaction, Root.EditCooldownDurationTooLong));
+		if (offset < Time.Second) return err(getSupportedUserLanguageT(interaction)('commands/config:editCooldownDurationTooShort'));
+		if (offset > Time.Hour * 6) return err(getSupportedUserLanguageT(interaction)('commands/config:editCooldownDurationTooLong'));
 
 		return ok(offset);
 	}
