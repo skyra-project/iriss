@@ -1,5 +1,5 @@
-import { Collection } from '@discordjs/collection';
 import { clearInterval, setInterval } from 'node:timers';
+import { Collection } from '@discordjs/collection';
 
 export class TempCollection<K, V> {
 	public readonly maxAge: number;

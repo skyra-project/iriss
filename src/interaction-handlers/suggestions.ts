@@ -1,14 +1,14 @@
-import type { IntegerString } from '#lib/common/types';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { has } from '#lib/utilities/command-permissions';
-import { Id, Status, makeCustomId, type Get, type Values } from '#lib/utilities/id-creator';
-import { useArchive, useThread } from '#lib/utilities/suggestion-utilities';
 import { channelMention } from '@discordjs/builders';
 import type { Guild } from '@prisma/client';
 import { Result } from '@sapphire/result';
 import { InteractionHandler } from '@skyra/http-framework';
 import { getSupportedUserLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
 import { ComponentType, MessageFlags, TextInputStyle, type APIMessage } from 'discord-api-types/v10';
+import type { IntegerString } from '#lib/common/types';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { has } from '#lib/utilities/command-permissions';
+import { Id, Status, makeCustomId, type Get, type Values } from '#lib/utilities/id-creator';
+import { useArchive, useThread } from '#lib/utilities/suggestion-utilities';
 
 type IdParserResult = Values<Get<Id.Suggestions>>;
 

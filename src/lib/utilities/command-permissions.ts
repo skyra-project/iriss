@@ -1,6 +1,3 @@
-import { TempCollection } from '#lib/structures/TempCollection';
-import { has as hasPermissions } from '#lib/utilities/permissions';
-import { ErrorCodes, fromDiscord } from '#lib/utilities/result-utilities';
 import { envIsDefined, envParseString } from '@skyra/env-utilities';
 import { container, type Interactions } from '@skyra/http-framework';
 import {
@@ -11,6 +8,9 @@ import {
 	type RESTGetAPIApplicationCommandsResult,
 	type RESTGetAPIGuildRolesResult
 } from 'discord-api-types/v10';
+import { TempCollection } from '#lib/structures/TempCollection';
+import { has as hasPermissions } from '#lib/utilities/permissions';
+import { ErrorCodes, fromDiscord } from '#lib/utilities/result-utilities';
 
 let commands: RESTGetAPIApplicationCommandsResult;
 
