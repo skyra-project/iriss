@@ -1,12 +1,12 @@
 {
 	"name": "@skyra/iriss",
 	"version": "1.0.0",
-	"description": "Suggestion management bot for Discord",
-	"author": "Skyra Project <contact@skyra.pw>",
-	"license": "Apache-2.0",
 	"private": true,
-	"main": "dist/main.js",
+	"description": "Suggestion management bot for Discord",
+	"license": "Apache-2.0",
+	"author": "Skyra Project <contact@skyra.pw>",
 	"type": "module",
+	"main": "dist/main.js",
 	"imports": {
 		"#lib/*": "./dist/lib/*.js"
 	},
@@ -16,9 +16,10 @@
 		"watch": "tsc -b src -w",
 		"prisma:generate": "yarn prisma generate",
 		"start": "node --enable-source-maps dist/main.js",
-		"test": "eslint --ext ts src",
-		"lint": "eslint --fix --ext ts src",
-		"format": "prettier --write --log-level=warn \"src/**/*.{js,ts,json}\"",
+		"test": "oxlint --type-aware src",
+		"lint": "oxlint --type-aware --fix src",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"update": "yarn upgrade-interactive"
 	},
 	"dependencies": {
@@ -45,19 +46,15 @@
 	"devDependencies": {
 		"@commitlint/cli": "^20.1.0",
 		"@commitlint/config-conventional": "^20.0.0",
-		"@sapphire/eslint-config": "^5.0.5",
-		"@sapphire/prettier-config": "^2.0.0",
 		"@sapphire/ts-config": "^5.0.1",
 		"@types/gradient-string": "^1.1.6",
 		"@types/node": "^24.10.1",
-		"@typescript-eslint/eslint-plugin": "^7.13.1",
-		"@typescript-eslint/parser": "^7.13.1",
 		"cz-conventional-changelog": "^3.3.0",
-		"eslint": "^8.57.1",
-		"eslint-config-prettier": "^10.1.2",
-		"eslint-plugin-prettier": "^5.2.6",
+		"eslint-config-neon": "^0.5.4",
 		"lint-staged": "^16.0.0",
-		"prettier": "^3.5.3",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
+		"oxlint-tsgolint": "^7.0.2009",
 		"prisma": "^6.6.0",
 		"typescript": "~5.4.5"
 	},
@@ -66,32 +63,25 @@
 		"discord-api-types": "^0.37.100",
 		"minimist": "^1.2.8"
 	},
-	"engines": {
-		"node": ">=22.11.0"
+	"lint-staged": {
+		"*": "yarn oxfmt --no-error-on-unmatched-pattern",
+		"*.{mjs,js,ts}": "yarn oxlint --type-aware --fix"
 	},
 	"commitlint": {
 		"extends": [
 			"@commitlint/config-conventional"
 		]
 	},
-	"lint-staged": {
-		"*": "prettier --ignore-unknown --write",
-		"*.{mjs,js,ts}": "eslint --fix --ext mjs,js,ts"
-	},
 	"config": {
 		"commitizen": {
 			"path": "./node_modules/cz-conventional-changelog"
 		}
 	},
-	"prettier": "@sapphire/prettier-config",
-	"eslintConfig": {
-		"extends": "@sapphire",
-		"rules": {
-			"@typescript-eslint/no-base-to-string": "off"
-		}
+	"engines": {
+		"node": ">=22.11.0"
 	},
-	"packageManager": "yarn@4.9.0",
 	"volta": {
 		"node": "24.11.1"
-	}
+	},
+	"packageManager": "yarn@4.9.0"
 }

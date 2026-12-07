@@ -1,11 +1,11 @@
-import { EmptyMentions } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { createSuggestion, getUserData, useEmbedContent, usePlainContent } from '#lib/utilities/suggestion-utilities';
 import { Result } from '@sapphire/result';
 import { cutText, isNullishOrEmpty } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterMessageCommand, type TransformedArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, applyNameLocalizedBuilder, resolveUserKey } from '@skyra/http-framework-i18n';
 import { InteractionContextType, MessageFlags, PermissionFlagsBits, type RESTPostAPIChannelMessageJSONBody } from 'discord-api-types/v10';
+import { EmptyMentions } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { createSuggestion, getUserData, useEmbedContent, usePlainContent } from '#lib/utilities/suggestion-utilities';
 
 @RegisterCommand((builder) =>
 	applyLocalizedBuilder(builder, LanguageKeys.Commands.Suggest.RootName, LanguageKeys.Commands.Suggest.RootDescription) //

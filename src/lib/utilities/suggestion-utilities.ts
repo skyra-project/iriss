@@ -1,14 +1,3 @@
-import { EmptyMentions, SuggestionStatusColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import type { Snowflake } from '#lib/types/discord.d.ts';
-import { ensure } from '#lib/utilities/assertions';
-import { Id, Status, getColor, makeCustomId, makeIntegerString } from '#lib/utilities/id-creator';
-import { getGuildId, getMessage } from '#lib/utilities/interactions';
-import { url } from '#lib/utilities/message';
-import { ErrorCodes, fromDiscord } from '#lib/utilities/result-utilities';
-import { getReactionFormat, getTextFormat, type SerializedEmoji } from '#lib/utilities/serialized-emoji';
-import { millisecondsToSeconds } from '#lib/utilities/time';
-import { getDisplayAvatar, getTag } from '#lib/utilities/user';
 import { EmbedBuilder, TimestampStyles, bold, channelMention, hyperlink, inlineCode, time, userMention } from '@discordjs/builders';
 import { Collection } from '@discordjs/collection';
 import type { Guild } from '@prisma/client';
@@ -42,6 +31,17 @@ import {
 	type RESTPostAPIChannelMessageJSONBody
 } from 'discord-api-types/v10';
 import slug from 'limax';
+import { EmptyMentions, SuggestionStatusColors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import type { Snowflake } from '#lib/types/discord.d.ts';
+import { ensure } from '#lib/utilities/assertions';
+import { Id, Status, getColor, makeCustomId, makeIntegerString } from '#lib/utilities/id-creator';
+import { getGuildId, getMessage } from '#lib/utilities/interactions';
+import { url } from '#lib/utilities/message';
+import { ErrorCodes, fromDiscord } from '#lib/utilities/result-utilities';
+import { getReactionFormat, getTextFormat, type SerializedEmoji } from '#lib/utilities/serialized-emoji';
+import { millisecondsToSeconds } from '#lib/utilities/time';
+import { getDisplayAvatar, getTag } from '#lib/utilities/user';
 
 const suggestionQueues = new Collection<bigint, AsyncQueue>();
 export async function createSuggestion(
