@@ -13,7 +13,8 @@ type IdParserResult = Values<Get<Id.SuggestionsModal>>;
 export class Handler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ModalInteraction, [action, idString]: IdParserResult) {
 		const body = await useMessageUpdate(interaction, interaction.message!, action, getModalTextInputValue(interaction));
-		await interaction.update(body);
+		const updated = await interaction.update(body);
+		if (updated.isErr()) return updated;
 
 		const guildId = BigInt(interaction.guild_id!);
 		const result = await Result.fromAsync(
