@@ -1,3 +1,5 @@
+// Loads Iriss's own @sapphire/pieces, so the Container augmentations in src/lib/setup attach to it.
+import type {} from '@sapphire/pieces';
 import type { IntegerString } from '@skyra/env-utilities';
 
 declare module '@skyra/env-utilities' {

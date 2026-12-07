@@ -1,10 +1,10 @@
 import { hyperlink, inlineCode } from '@discordjs/builders';
 import { Result } from '@sapphire/result';
 import { InteractionHandler } from '@skyra/http-framework';
-import { resolveUserKey } from '@skyra/http-framework-i18n';
+import { getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import type { Get, Id, Values } from '#lib/utilities/id-creator';
+import { getModalTextInputValue } from '#lib/utilities/interactions';
 import { url } from '#lib/utilities/message';
 import { useMessageUpdate } from '#lib/utilities/suggestion-utilities';
 
@@ -12,7 +12,7 @@ type IdParserResult = Values<Get<Id.SuggestionsModal>>;
 
 export class Handler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ModalInteraction, [action, idString]: IdParserResult) {
-		const body = await useMessageUpdate(interaction, interaction.message!, action, interaction.data.components![0].components[0].value);
+		const body = await useMessageUpdate(interaction, interaction.message!, action, getModalTextInputValue(interaction));
 		await interaction.update(body);
 
 		const guildId = BigInt(interaction.guild_id!);
@@ -25,12 +25,8 @@ export class Handler extends InteractionHandler {
 		);
 
 		const id = hyperlink(inlineCode(`#${idString}`), url(guildId, interaction.message!.channel_id, interaction.message!.id));
-		const content = resolveUserKey(
-			interaction,
-			result.match({
-				ok: () => LanguageKeys.InteractionHandlers.SuggestionsModals.UpdateSuccess,
-				err: () => LanguageKeys.InteractionHandlers.SuggestionsModals.UpdateFailure
-			}),
+		const content = getSupportedUserLanguageT(interaction)(
+			result.isOk() ? 'interaction-handlers/suggestions-modals:updateSuccess' : 'interaction-handlers/suggestions-modals:updateFailure',
 			{ id }
 		);
 

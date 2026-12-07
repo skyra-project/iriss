@@ -245,15 +245,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.20.6":
-  version: 7.23.6
-  resolution: "@babel/runtime@npm:7.23.6"
-  dependencies:
-    regenerator-runtime: "npm:^0.14.0"
-  checksum: 10/4c4ab16f0361c59fb23956e4d0a29935f1f8a64aa8dd37876ce38355b6f4d8f0e54237aacb89c73b1532def60539ddde2d651523c8fa887b30b19a8cf0c465b0
-  languageName: node
-  linkType: hard
-
 "@babel/template@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/template@npm:7.29.17"
@@ -481,25 +472,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@discordjs/builders@npm:^1.10.1, @discordjs/builders@npm:^1.7.0, @discordjs/builders@npm:^1.9.0":
-  version: 1.10.1
-  resolution: "@discordjs/builders@npm:1.10.1"
+"@discordjs/builders@npm:1.15.0":
+  version: 1.15.0
+  resolution: "@discordjs/builders@npm:1.15.0"
   dependencies:
-    "@discordjs/formatters": "npm:^0.6.0"
-    "@discordjs/util": "npm:^1.1.1"
+    "@discordjs/formatters": "npm:^0.6.2"
+    "@discordjs/util": "npm:^1.2.0"
     "@sapphire/shapeshift": "npm:^4.0.0"
-    discord-api-types: "npm:^0.37.119"
+    discord-api-types: "npm:^0.38.50"
     fast-deep-equal: "npm:^3.1.3"
     ts-mixer: "npm:^6.0.4"
     tslib: "npm:^2.6.3"
-  checksum: 10/9bf0166d1ca203ce129238437b6bb89a59399d142e838e15b17dd43c48276b16d528aa4d817a7c3a8bf0a1a0fe7d65c6b4b316914ce6d0e35ad195e8452446dd
-  languageName: node
-  linkType: hard
-
-"@discordjs/collection@npm:^1.5.3":
-  version: 1.5.3
-  resolution: "@discordjs/collection@npm:1.5.3"
-  checksum: 10/770d0576612555c848858ead2a6c6242252f51ae3a7a6fdcc4986ceeb330ed8cffb81bcd1819e1ef11cce946cb9e707791926e757985cc2e081e984012c08dad
+  checksum: 10/fdb7f2bc0580dc2d7fc8bf9ac7008db6d75519ca37f622198360dca89fe9bdbef3baa5b1c104054bb8c5140e9a21a5b089b0dfce6ec657a68d7046ed5696c775
   languageName: node
   linkType: hard
 
@@ -510,43 +494,43 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@discordjs/core@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "@discordjs/core@npm:2.0.1"
+"@discordjs/core@npm:^2.7.0":
+  version: 2.7.0
+  resolution: "@discordjs/core@npm:2.7.0"
   dependencies:
-    "@discordjs/rest": "npm:^2.4.1"
-    "@discordjs/util": "npm:^1.1.1"
-    "@discordjs/ws": "npm:^2.0.1"
-    "@sapphire/snowflake": "npm:^3.5.3"
+    "@discordjs/rest": "npm:^2.6.3"
+    "@discordjs/util": "npm:^1.2.0"
+    "@discordjs/ws": "npm:^2.0.4"
+    "@sapphire/snowflake": "npm:^3.5.5"
     "@vladfrangu/async_event_emitter": "npm:^2.4.6"
-    discord-api-types: "npm:^0.37.114"
-  checksum: 10/94e791779a13908908f6b83299074210f3fc3dd7634304f27171db9911518957e8a9c751b6e505159c4cc66118dfb4f5629f23512cb409550cfbbf7e4fce72a1
+    discord-api-types: "npm:^0.38.50"
+  checksum: 10/1e7bad8d1079077639c1908dc66c2a33beedb5291d251e3d41252bb11d7f7f1945e1adb789cb6813c847cf9e82662818c30910d67e005b113375bacde81959ae
   languageName: node
   linkType: hard
 
-"@discordjs/formatters@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "@discordjs/formatters@npm:0.6.0"
+"@discordjs/formatters@npm:^0.6.2":
+  version: 0.6.2
+  resolution: "@discordjs/formatters@npm:0.6.2"
   dependencies:
-    discord-api-types: "npm:^0.37.114"
-  checksum: 10/0003f7e580b1bb4d420b38c2eb5fc17a5bb0acaef55930a13c1028c1d15dfe2736ad6eeb6f43cb6e0fb9911d6f634efa26116a5495640ea66c46bc6d042172ea
+    discord-api-types: "npm:^0.38.33"
+  checksum: 10/66ffaef2da02780b285ffbf9a609138c121aba6f8e55263a0347cb5d2e6103c9fe9d759f4375b2a9b0c34a7a4370fd03e84daf2d9f362d0f53281abf007caa93
   languageName: node
   linkType: hard
 
-"@discordjs/rest@npm:^2.4.0, @discordjs/rest@npm:^2.4.1":
-  version: 2.4.2
-  resolution: "@discordjs/rest@npm:2.4.2"
+"@discordjs/rest@npm:2.6.3, @discordjs/rest@npm:^2.6.0, @discordjs/rest@npm:^2.6.3":
+  version: 2.6.3
+  resolution: "@discordjs/rest@npm:2.6.3"
   dependencies:
     "@discordjs/collection": "npm:^2.1.1"
-    "@discordjs/util": "npm:^1.1.1"
+    "@discordjs/util": "npm:^1.2.0"
     "@sapphire/async-queue": "npm:^1.5.3"
-    "@sapphire/snowflake": "npm:^3.5.3"
+    "@sapphire/snowflake": "npm:^3.5.5"
     "@vladfrangu/async_event_emitter": "npm:^2.4.6"
-    discord-api-types: "npm:^0.37.114"
-    magic-bytes.js: "npm:^1.10.0"
+    discord-api-types: "npm:^0.38.50"
+    magic-bytes.js: "npm:^1.13.0"
     tslib: "npm:^2.6.3"
-    undici: "npm:6.19.8"
-  checksum: 10/55541ae3f88eacdeca35d041557b6f619910a987e97094cb4dbe2020e208fbf765332682b82321611f438631ce1618a150f2023231ac61b365efa9e739d8ae81
+    undici: "npm:^6.27.0"
+  checksum: 10/72a35c44462a1c7fa30a85aa977d6db2fa2d3406bfbbabe653b5e977c25c757ce1f72623c42ba88872a8c4427bd958d1cc4930a28c6ba30aef3d890524df231f
   languageName: node
   linkType: hard
 
@@ -557,20 +541,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@discordjs/ws@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "@discordjs/ws@npm:2.0.1"
+"@discordjs/util@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "@discordjs/util@npm:1.2.0"
+  dependencies:
+    discord-api-types: "npm:^0.38.33"
+  checksum: 10/d8a6a24991d1294c0b832b72de42ba936a1c73ca0eba885725f96d331a6a9f65204bc8567e8b5eb910bca064d5ee969dc0c37824c354f775992463a2b67e0fe7
+  languageName: node
+  linkType: hard
+
+"@discordjs/ws@npm:^2.0.4":
+  version: 2.0.4
+  resolution: "@discordjs/ws@npm:2.0.4"
   dependencies:
     "@discordjs/collection": "npm:^2.1.1"
-    "@discordjs/rest": "npm:^2.4.1"
+    "@discordjs/rest": "npm:^2.6.0"
     "@discordjs/util": "npm:^1.1.1"
     "@sapphire/async-queue": "npm:^1.5.3"
     "@types/ws": "npm:^8.5.12"
     "@vladfrangu/async_event_emitter": "npm:^2.4.6"
-    discord-api-types: "npm:^0.37.114"
+    discord-api-types: "npm:^0.38.32"
     tslib: "npm:^2.6.3"
     ws: "npm:^8.18.0"
-  checksum: 10/b80d13dd9537a27c8ffad8d54efbf95cc3311e625ba8ff60d95fa9249061dfeb4608bf85f2ee4908af0384f6532d1c2d8b615e24025985fceb8f378d59720003
+  checksum: 10/b4f8b73db86eab956dd5f5eb93da9a4d00b8840e9f5d442b24b77912a6b8202e013dab4a1e850b82146430633d52b0372ed4e9eb30ffae2d5ab6b41c53fd756a
   languageName: node
   linkType: hard
 
@@ -1521,21 +1514,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sapphire/pieces@npm:^4.3.1":
-  version: 4.3.1
-  resolution: "@sapphire/pieces@npm:4.3.1"
+"@sapphire/pieces@npm:5.0.2":
+  version: 5.0.2
+  resolution: "@sapphire/pieces@npm:5.0.2"
   dependencies:
-    "@discordjs/collection": "npm:^1.5.3"
-    "@sapphire/utilities": "npm:^3.16.2"
-    tslib: "npm:^2.6.3"
-  checksum: 10/ae3c347e203136ac01c8ae90e1bdb4b89e0b7abd2498993265561db656f32bc973c9d50fd63f78514c6c9b1748ad112a31e5404e290b97591b64866e893f5965
+    "@discordjs/collection": "npm:^2.1.1"
+    "@sapphire/utilities": "npm:^4.0.0"
+  checksum: 10/81ef221a436ff8fd0915f8c13846e99a01b10a9eb7fe7d11b50e3533a9c48004b9d8ec5fefd4e3646a53a3ee632857aacc657eab97acef672c7b69c2e4812f45
   languageName: node
   linkType: hard
 
-"@sapphire/result@npm:^2.7.2":
-  version: 2.7.2
-  resolution: "@sapphire/result@npm:2.7.2"
-  checksum: 10/8456a23c1e5fa20f74ba976097dcd5358df0e962aaf89c36aefb656dbe78a8fc93478ae29de88721784b93a4a1b0cbd3780a9cd13c61d842e5e5e3b511bfd59b
+"@sapphire/result@npm:3.1.0":
+  version: 3.1.0
+  resolution: "@sapphire/result@npm:3.1.0"
+  checksum: 10/07af3e5595e526f0214c1940423cdd0a6046d086bf92ab3ddf4f8feee9ea61af3b05cbe396c31d59e3bf841ba8a7c6fccf1ce06508c2fa62981bce0c34495203
   languageName: node
   linkType: hard
 
@@ -1549,10 +1541,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sapphire/snowflake@npm:^3.5.3":
-  version: 3.5.3
-  resolution: "@sapphire/snowflake@npm:3.5.3"
-  checksum: 10/f306626f76a6e9bdc7de9130c1baf7ddcd8681d7d03b2ab6f2404081f71c94085d4001e8a62ae2c2372b3b54d2d52ec21d43695f2c73fb101caabc2d3bf524aa
+"@sapphire/snowflake@npm:^3.5.5":
+  version: 3.5.5
+  resolution: "@sapphire/snowflake@npm:3.5.5"
+  checksum: 10/ccffcf71ebcad6762fd663ec7b6e176c7c3cc3ea03cae5b2eed8cc2a9a3645112b68f8f6da141341e2868dfd8ef833bfe93cdad91ab29b9d68e37ee87e5b1c4c
   languageName: node
   linkType: hard
 
@@ -1566,72 +1558,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sapphire/utilities@npm:^3.15.1, @sapphire/utilities@npm:^3.16.2, @sapphire/utilities@npm:^3.18.1, @sapphire/utilities@npm:^3.18.2":
+"@sapphire/utilities@npm:^3.18.2":
   version: 3.18.2
   resolution: "@sapphire/utilities@npm:3.18.2"
   checksum: 10/d7433b4231f56e3b07b93daaad7c43cb129f4a4e01ecf36ac22a6fcb1cedbd9059c124427002839006e3ee16fae7faa29bc48f6d40338873ac5c84dc28757ab8
   languageName: node
   linkType: hard
 
-"@sentry-internal/tracing@npm:7.92.0":
-  version: 7.92.0
-  resolution: "@sentry-internal/tracing@npm:7.92.0"
-  dependencies:
-    "@sentry/core": "npm:7.92.0"
-    "@sentry/types": "npm:7.92.0"
-    "@sentry/utils": "npm:7.92.0"
-  checksum: 10/7f9f348a64aed69e8484a956de50acb069d99daf802d4059749636d7974b1f758c3f9d50346521c18d6c71a65b94b83e0b8e08e6b7d66f367666671091bd74ab
-  languageName: node
-  linkType: hard
-
-"@sentry/core@npm:7.92.0":
-  version: 7.92.0
-  resolution: "@sentry/core@npm:7.92.0"
-  dependencies:
-    "@sentry/types": "npm:7.92.0"
-    "@sentry/utils": "npm:7.92.0"
-  checksum: 10/1477820b0a0a7efb5d092faefb9958a4b9d24a8dfe55ddfb72e80d4db3e0ff6e6277297d247c2dbc09dbcf1150b58dfa933e1911789bc3b9ba8fd0d73f2c56ca
-  languageName: node
-  linkType: hard
-
-"@sentry/integrations@npm:^7.92.0":
-  version: 7.92.0
-  resolution: "@sentry/integrations@npm:7.92.0"
-  dependencies:
-    "@sentry/core": "npm:7.92.0"
-    "@sentry/types": "npm:7.92.0"
-    "@sentry/utils": "npm:7.92.0"
-    localforage: "npm:^1.8.1"
-  checksum: 10/40405c8c2f4298c6901955c4328fb5546625edda36b6b1cecd7964818be9e0e19c0efcc92578788f98110e009400e3f928bd2ed6e5a150ed8481f455cd194a23
-  languageName: node
-  linkType: hard
-
-"@sentry/node@npm:^7.92.0":
-  version: 7.92.0
-  resolution: "@sentry/node@npm:7.92.0"
-  dependencies:
-    "@sentry-internal/tracing": "npm:7.92.0"
-    "@sentry/core": "npm:7.92.0"
-    "@sentry/types": "npm:7.92.0"
-    "@sentry/utils": "npm:7.92.0"
-    https-proxy-agent: "npm:^5.0.0"
-  checksum: 10/24314b431bb04615e622939e195e8bb3c4d909214eb92b47c7a2f49aa5fe1af356b897679f5b2941f377a9597ed032ec48e70ac1bd698738ffc17d0d7a00568d
-  languageName: node
-  linkType: hard
-
-"@sentry/types@npm:7.92.0":
-  version: 7.92.0
-  resolution: "@sentry/types@npm:7.92.0"
-  checksum: 10/b44fb4ac67dc80946483ae8197b542cfea34a509caaaadb7c3e5788ddb3913b357fa36d4c69905a05fa24ca1ac44f0297d9a14e733f30ee55aa565eb193c87ff
-  languageName: node
-  linkType: hard
-
-"@sentry/utils@npm:7.92.0":
-  version: 7.92.0
-  resolution: "@sentry/utils@npm:7.92.0"
-  dependencies:
-    "@sentry/types": "npm:7.92.0"
-  checksum: 10/701b7195e9b7374c0fcdb5eaef597c5644e6ad38b79c4db47b5e3a7f4ddf92ae16746fc2605adcc228d38405fd1ef020cc19921c842ab5aa9fb49ec0cb13f419
+"@sapphire/utilities@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "@sapphire/utilities@npm:4.0.0"
+  checksum: 10/07e958dfdd17c5b165eeef942a036f7d512dd991045ecb49d3072bfd11a0a5464caaa47c053b8353e8cc21729f8b1adb799b66d40d3fff1546c30fd5aabcec16
   languageName: node
   linkType: hard
 
@@ -1642,65 +1579,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@skyra/env-utilities@npm:^1.3.0":
-  version: 1.3.0
-  resolution: "@skyra/env-utilities@npm:1.3.0"
-  dependencies:
-    dotenv: "npm:^16.3.1"
-    dotenv-expand: "npm:^10.0.0"
-  checksum: 10/30d1de68963e6842172d17b8d3263363697c901291e24d2f08808cf67a16112c75e0a87aeb3f8e94fc2a8c6ecf0de08e8120c120adfd3ef55bd5e325815d3f8e
+"@skyra/env-utilities@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/env-utilities::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/env-utilities@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/env-utilities::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"@skyra/env-utilities@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@skyra/env-utilities@npm:2.0.0"
-  dependencies:
-    dotenv: "npm:^16.4.7"
-    dotenv-expand: "npm:^12.0.1"
-  checksum: 10/bd52a4516db90ae7feaa9802330570ec510f51ed14ce8d68bcfd8ae7de071f1f7ec6d9da96bb153421f3eb0d4f079c7550afcaedeb189684cae2cca3404d1a85
+"@skyra/http-framework-i18n@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework-i18n::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/http-framework-i18n@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework-i18n::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"@skyra/http-framework-i18n@npm:^1.2.0":
-  version: 1.2.0
-  resolution: "@skyra/http-framework-i18n@npm:1.2.0"
-  dependencies:
-    "@discordjs/collection": "npm:^1.5.3"
-    "@sapphire/utilities": "npm:^3.15.1"
-    "@skyra/i18next-backend": "npm:^2.0.5"
-    discord-api-types: "npm:^0.37.67"
-    i18next: "npm:^22.5.1"
-    tslib: "npm:^2.6.2"
-  checksum: 10/f63f076e66061a0a7a243313fa364b112c78d8af4edb8202ec81a14fb95610680a7d7ae240afb71556941517cbeaee45383b95cb677b49274c26094b4cad115e
+"@skyra/http-framework@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/http-framework@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"@skyra/http-framework@npm:^2.0.0, @skyra/http-framework@npm:^2.2.0":
-  version: 2.2.0
-  resolution: "@skyra/http-framework@npm:2.2.0"
-  dependencies:
-    "@discordjs/builders": "npm:^1.9.0"
-    "@discordjs/collection": "npm:^1.5.3"
-    "@discordjs/rest": "npm:^2.4.0"
-    "@discordjs/util": "npm:^1.1.1"
-    "@sapphire/pieces": "npm:^4.3.1"
-    "@sapphire/result": "npm:^2.7.2"
-    "@sapphire/utilities": "npm:^3.18.1"
-    "@vladfrangu/async_event_emitter": "npm:^2.4.6"
-    discord-api-types: "npm:^0.37.98"
-  checksum: 10/cb6c0e5f9a8e23981661a79a9b327de9dd728da157a6d380b87d0404710f661e933c799329865746a961c4472e0aefe36fe78883a91de1d59266cfac725c84b1
+"@skyra/i18next-type-generator@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/i18next-type-generator@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
-
-"@skyra/i18next-backend@npm:^2.0.5":
-  version: 2.0.5
-  resolution: "@skyra/i18next-backend@npm:2.0.5"
-  dependencies:
-    tslib: "npm:^2.6.2"
-  checksum: 10/b07e267d5d08e19455a7202520a9dd001f2f47ffc120458efea78e5c2a10c97d928a333d376f984f4cbd55e111b70edaac1649c542836b9856d50a6a3aee0705
-  languageName: node
-  linkType: hard
+  linkType: soft
 
 "@skyra/iriss@workspace:.":
   version: 0.0.0-use.local
@@ -1708,27 +1609,31 @@ __metadata:
   dependencies:
     "@commitlint/cli": "npm:^20.1.0"
     "@commitlint/config-conventional": "npm:^20.0.0"
-    "@discordjs/builders": "npm:^1.10.1"
+    "@discordjs/builders": "npm:1.15.0"
     "@discordjs/collection": "npm:^2.1.1"
-    "@discordjs/core": "npm:^2.0.1"
+    "@discordjs/core": "npm:^2.7.0"
+    "@discordjs/rest": "npm:2.6.3"
     "@prisma/client": "npm:^6.6.0"
     "@sapphire/async-queue": "npm:^1.5.5"
     "@sapphire/duration": "npm:^1.2.0"
-    "@sapphire/result": "npm:^2.7.2"
+    "@sapphire/pieces": "npm:5.0.2"
+    "@sapphire/result": "npm:3.1.0"
     "@sapphire/ts-config": "npm:^5.0.1"
     "@sapphire/utilities": "npm:^3.18.2"
-    "@skyra/env-utilities": "npm:^2.0.0"
-    "@skyra/http-framework": "npm:^2.2.0"
-    "@skyra/http-framework-i18n": "npm:^1.2.0"
-    "@skyra/logger": "npm:^2.0.3"
-    "@skyra/shared-http-pieces": "npm:^1.2.2"
-    "@skyra/start-banner": "npm:^2.0.1"
+    "@skyra/env-utilities": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/env-utilities"
+    "@skyra/http-framework": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework"
+    "@skyra/http-framework-i18n": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework-i18n"
+    "@skyra/i18next-type-generator": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator"
+    "@skyra/logger": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/logger"
+    "@skyra/shared-http-pieces": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/shared-http-pieces"
+    "@skyra/start-banner": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/start-banner"
     "@types/gradient-string": "npm:^1.1.6"
-    "@types/node": "npm:^24.10.1"
+    "@types/node": "npm:^26.6.11"
     cz-conventional-changelog: "npm:^3.3.0"
-    discord-api-types: "npm:^0.37.100"
+    discord-api-types: "npm:0.38.62"
     eslint-config-neon: "npm:^0.5.4"
     gradient-string: "npm:^3.0.0"
+    i18next: "npm:27.2.11"
     ioredis: "npm:^5.6.1"
     limax: "npm:^4.1.0"
     lint-staged: "npm:^16.0.0"
@@ -1741,38 +1646,23 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@skyra/logger@npm:^2.0.3":
-  version: 2.0.3
-  resolution: "@skyra/logger@npm:2.0.3"
-  dependencies:
-    colorette: "npm:^2.0.20"
-  checksum: 10/a47e4dc328bdc1fca9ffd914c58e218c3ee979080b9c612a51548230d386f30afb69c6d5a17f6d11fee95168650b27e2a27714dc6c067e8fcbe41022b60ea64b
+"@skyra/logger@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/logger::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/logger@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/logger::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"@skyra/shared-http-pieces@npm:^1.2.2":
-  version: 1.2.2
-  resolution: "@skyra/shared-http-pieces@npm:1.2.2"
-  dependencies:
-    "@discordjs/builders": "npm:^1.7.0"
-    "@discordjs/collection": "npm:^1.5.3"
-    "@sentry/integrations": "npm:^7.92.0"
-    "@sentry/node": "npm:^7.92.0"
-    "@skyra/env-utilities": "npm:^1.3.0"
-    "@skyra/http-framework": "npm:^2.0.0"
-    "@skyra/http-framework-i18n": "npm:^1.2.0"
-    discord-api-types: "npm:^0.37.67"
-    tslib: "npm:^2.6.2"
-  checksum: 10/97ad76ade2a62441d856e41b425d79baab2df14e1d348eb07dc1ceced3b39ee130619cc49417eb985e40b29be41784d55cf3f1e8edd846e8157b663913951242
+"@skyra/shared-http-pieces@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/shared-http-pieces::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/shared-http-pieces@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/shared-http-pieces::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
-"@skyra/start-banner@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "@skyra/start-banner@npm:2.0.1"
-  checksum: 10/21eec5ae2a8d49e93d6e27cb9fccfa134837545e7048b104e3003d9777fc0fee2be1ffaf4585f4940361a330a9ed74ceca89fe57c4ecb3ba940df7a1717682a3
+"@skyra/start-banner@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/start-banner::locator=%40skyra%2Firiss%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@skyra/start-banner@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/start-banner::locator=%40skyra%2Firiss%40workspace%3A."
   languageName: node
-  linkType: hard
+  linkType: soft
 
 "@sonarsource/analyzer-commons-configurations@npm:^2.31.0-5284":
   version: 2.31.0-5284
@@ -1902,12 +1792,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*, @types/node@npm:^24.10.1":
+"@types/node@npm:*":
   version: 24.10.1
   resolution: "@types/node@npm:24.10.1"
   dependencies:
     undici-types: "npm:~7.16.0"
   checksum: 10/ddac8c97be5f7401e31ea0e9316c6e864993c6cd06689b7f9874ecfb576ef8349f2d14298248a08b94a6dd029570a46a285cddc4d50e524817f1a3730b29a86e
+  languageName: node
+  linkType: hard
+
+"@types/node@npm:^26.6.11":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
+  dependencies:
+    undici-types: "npm:~8.9.0"
+  checksum: 10/684887f6f6d1fec32605d9707a11614ededc482b270708d7da0aad6ef2a8641d3aad52c060178450373f88d770743cd43f0d43f9d977da6813b020639e800f58
   languageName: node
   linkType: hard
 
@@ -2439,15 +2338,6 @@ __metadata:
   bin:
     acorn: bin/acorn
   checksum: 10/99307d577b38d6a441cd478456633b5b669d32bc722633ff84f1f3c88d361735d7cf01d04ecbf1113c70f1f39e5ceceb95cd5bf93b15bacaddc8fca1ea5e7496
-  languageName: node
-  linkType: hard
-
-"agent-base@npm:6":
-  version: 6.0.2
-  resolution: "agent-base@npm:6.0.2"
-  dependencies:
-    debug: "npm:4"
-  checksum: 10/21fb903e0917e5cb16591b4d0ef6a028a54b83ac30cd1fca58dece3d4e0990512a8723f9f83130d88a41e2af8b1f7be1386fda3ea2d181bb1a62155e75e95e23
   languageName: node
   linkType: hard
 
@@ -3563,10 +3453,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"discord-api-types@npm:^0.37.100":
-  version: 0.37.100
-  resolution: "discord-api-types@npm:0.37.100"
-  checksum: 10/44b7366784b11e32d9015709658d2429d040a643748c0b8733752a1d2b0db328dc1ab9fa3210f93423d6b3762561e60ada6ba781ac1edd7fddf6174e3c645311
+"discord-api-types@npm:0.38.62":
+  version: 0.38.62
+  resolution: "discord-api-types@npm:0.38.62"
+  checksum: 10/d08145df1040086ca526adc4a6fd6b9058b574b4b9884f05560190765a9137c5685b6c9dcb621b23112a1e2bde64b28d3b35c94e525c8cafb6abf7d8472054b6
   languageName: node
   linkType: hard
 
@@ -3585,29 +3475,6 @@ __metadata:
   dependencies:
     is-obj: "npm:^2.0.0"
   checksum: 10/33b2561617bd5c73cf9305368ba4638871c5dbf9c8100c8335acd2e2d590a81ec0e75c11cfaea5cc3cf8c2f668cad4beddb52c11856d0c9e666348eee1baf57a
-  languageName: node
-  linkType: hard
-
-"dotenv-expand@npm:^10.0.0":
-  version: 10.0.0
-  resolution: "dotenv-expand@npm:10.0.0"
-  checksum: 10/b41eb278bc96b92cbf3037ca5f3d21e8845bf165dc06b6f9a0a03d278c2bd5a01c0cfbb3528ae3a60301ba1a8a9cace30e748c54b460753bc00d4c014b675597
-  languageName: node
-  linkType: hard
-
-"dotenv-expand@npm:^12.0.1":
-  version: 12.0.1
-  resolution: "dotenv-expand@npm:12.0.1"
-  dependencies:
-    dotenv: "npm:^16.4.5"
-  checksum: 10/ceae1314c3c537c5a8d7f621013603d844e02290ad20b937cc59d7236aa6feb1a0dc94a0085d22d24da3a1cab2fef426d29b08034be5d46f46e4c8a5313014fa
-  languageName: node
-  linkType: hard
-
-"dotenv@npm:^16.3.1, dotenv@npm:^16.4.5, dotenv@npm:^16.4.7":
-  version: 16.4.7
-  resolution: "dotenv@npm:16.4.7"
-  checksum: 10/f13bfe97db88f0df4ec505eeffb8925ec51f2d56a3d0b6d916964d8b4af494e6fb1633ba5d09089b552e77ab2a25de58d70259b2c5ed45ec148221835fc99a0c
   languageName: node
   linkType: hard
 
@@ -5381,16 +5248,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"https-proxy-agent@npm:^5.0.0":
-  version: 5.0.1
-  resolution: "https-proxy-agent@npm:5.0.1"
-  dependencies:
-    agent-base: "npm:6"
-    debug: "npm:4"
-  checksum: 10/f0dce7bdcac5e8eaa0be3c7368bb8836ed010fb5b6349ffb412b172a203efe8f807d9a6681319105ea1b6901e1972c7b5ea899672a7b9aad58309f766dcbe0df
-  languageName: node
-  linkType: hard
-
 "https-proxy-agent@npm:^7.0.1":
   version: 7.0.5
   resolution: "https-proxy-agent@npm:7.0.5"
@@ -5401,12 +5258,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^22.5.1":
-  version: 22.5.1
-  resolution: "i18next@npm:22.5.1"
-  dependencies:
-    "@babel/runtime": "npm:^7.20.6"
-  checksum: 10/ab1a0adee97911917fc46fb4216b8eb7c4ec0a243966609dda6a384e4b22acd25386a817dc51146328d5272ce1c6133558361788ebc4a36fbca250b8b3e90bd1
+"i18next@npm:27.2.11":
+  version: 27.2.11
+  resolution: "i18next@npm:27.2.11"
+  peerDependencies:
+    typescript: ^5 || ^6 || ^7
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10/1986d1d94d01946cf205b51524ecdaeeda5362dd6d707c1685c92d858e985a365adf8b1b948b0a0b8494e1310ac9df019fa710126e5fcfc7ccef853448fc7b3a
   languageName: node
   linkType: hard
 
@@ -5453,13 +5313,6 @@ __metadata:
   version: 7.0.17
   resolution: "ignore@npm:7.0.17"
   checksum: 10/51f2101fc8fe56f9a12ceb2868b213b34864cc02fc2af17bd3b84486c0410382794fab06281fffc3e7c043d60c9dd1ef290e6489c553e3ae1b08289ca519ac58
-  languageName: node
-  linkType: hard
-
-"immediate@npm:~3.0.5":
-  version: 3.0.6
-  resolution: "immediate@npm:3.0.6"
-  checksum: 10/f9b3486477555997657f70318cc8d3416159f208bec4cca3ff3442fd266bc23f50f0c9bd8547e1371a6b5e82b821ec9a7044a4f7b944798b25aa3cc6d5e63e62
   languageName: node
   linkType: hard
 
@@ -6194,15 +6047,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lie@npm:3.1.1":
-  version: 3.1.1
-  resolution: "lie@npm:3.1.1"
-  dependencies:
-    immediate: "npm:~3.0.5"
-  checksum: 10/c2c7d9dcc3a9aae641f41cde4e2e2cd571e4426b1f5915862781d77776672dcbca43461e16f4d382c9a300825c15e1a4923f1def3a5568d97577e077a3cecb44
-  languageName: node
-  linkType: hard
-
 "lilconfig@npm:^3.1.3":
   version: 3.1.3
   resolution: "lilconfig@npm:3.1.3"
@@ -6277,15 +6121,6 @@ __metadata:
     "@npmcli/config": "npm:^8.0.0"
     import-meta-resolve: "npm:^4.0.0"
   checksum: 10/a7ad51d0573f38393c8cb366af81addb9b5b297023f95b4c0b9641bcc5aea34042180ecffbc8da9d34fb0fb8b69f5d22758b8b03bf3cfc614b6fd058cd4d609f
-  languageName: node
-  linkType: hard
-
-"localforage@npm:^1.8.1":
-  version: 1.10.0
-  resolution: "localforage@npm:1.10.0"
-  dependencies:
-    lie: "npm:3.1.1"
-  checksum: 10/d5c44be3a09169b013a3ebe252e678aaeb6938ffe72e9e12c199fd4307c1ec9d1a057ac2dfdfbb1379dfeec467a34ad0fc3ecd27489a2c43a154fb72b2822542
   languageName: node
   linkType: hard
 
@@ -6460,10 +6295,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"magic-bytes.js@npm:^1.10.0":
-  version: 1.10.0
-  resolution: "magic-bytes.js@npm:1.10.0"
-  checksum: 10/4b84d54b79914df3e9824ba6aba4eb01ea2555d14c7a4fa45be43ef8be3c286ad3a8dcdb536b328de2d7469dbbd3a21ee4b15d338cadc43eb08c0df249a19e7a
+"magic-bytes.js@npm:^1.13.0":
+  version: 1.13.1
+  resolution: "magic-bytes.js@npm:1.13.1"
+  checksum: 10/8420c928e4d922e6317e45ae15b366a2dbf1e17878d343211dd0f6292c8093af6a1a6ba3745062297b5a0f4fe99b6e966d2afac369ff5558c3d11f9097928e63
   languageName: node
   linkType: hard
 
@@ -8055,13 +7890,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"regenerator-runtime@npm:^0.14.0":
-  version: 0.14.1
-  resolution: "regenerator-runtime@npm:0.14.1"
-  checksum: 10/5db3161abb311eef8c45bcf6565f4f378f785900ed3945acf740a9888c792f75b98ecb77f0775f3bf95502ff423529d23e94f41d80c8256e8fa05ed4b07cf471
-  languageName: node
-  linkType: hard
-
 "regexp-ast-analysis@npm:^0.7.0":
   version: 0.7.1
   resolution: "regexp-ast-analysis@npm:0.7.1"
@@ -9212,10 +9040,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:6.19.8":
-  version: 6.19.8
-  resolution: "undici@npm:6.19.8"
-  checksum: 10/19ae4ba38b029a664d99fd330935ef59136cf99edb04ed821042f27b5a9e84777265fb744c8a7abc83f2059afb019446c69a4ebef07bbc0ed6b2de8d67ef4090
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 10/8785591929de2b71d281c684e915c4a8c41becc225adbf42a3e89148f8b384724a21533494c30a1cbb85b4cbccd088d020788ff4f2d605013eb2863cd47a1639
+  languageName: node
+  linkType: hard
+
+"undici@npm:^6.27.0":
+  version: 6.29.2
+  resolution: "undici@npm:6.29.2"
+  checksum: 10/f52f546a5dda870e57f6a4b3a13701d047cac8a1fdd412ed47afdaeb35b7d56dc1e903c12b092d3fb433a088113b88b5904fd0e51921c80138598c2e371ff800
   languageName: node
   linkType: hard
 
