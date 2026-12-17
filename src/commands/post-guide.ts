@@ -2,7 +2,7 @@ import { ActionRowBuilder, ButtonBuilder, EmbedBuilder, channelMention, chatInpu
 import { isNullish } from '@sapphire/utilities';
 import { envParseString } from '@skyra/env-utilities';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT, resolveUserT } from '@skyra/http-framework-i18n';
 import { ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
 import { getRegisteredCommand } from '#lib/utilities/command-permissions';
@@ -22,11 +22,11 @@ export class UserCommand extends Command {
 
 		const settings = await this.container.prisma.guild.findFirst({ where: { id: BigInt(interaction.guildId!) }, select: { channel: true } });
 		if (!settings?.channel) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:newNotConfigured');
+			const content = resolveUserT(interaction)('commands/suggest:newNotConfigured');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
-		const t = hide ? getSupportedUserLanguageT(interaction) : getSupportedLanguageT(interaction);
+		const t = hide ? resolveUserT(interaction) : resolveT(interaction);
 		const content = hide || !options.target ? undefined : userMention(options.target.user.id);
 		const description = t('commands/post-guide:message', {
 			command,

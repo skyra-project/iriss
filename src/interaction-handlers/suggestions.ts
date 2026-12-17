@@ -2,7 +2,7 @@ import { channelMention } from '@discordjs/builders';
 import type { Guild } from '@prisma/client';
 import { Result } from '@sapphire/result';
 import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedUserLanguageT, type LocaleKey } from '@skyra/http-framework-i18n';
+import { resolveUserT, type LocaleKey } from '@skyra/http-framework-i18n';
 import { ComponentType, MessageFlags, TextInputStyle, type APIMessage } from 'discord-api-types/v10';
 import type { IntegerString } from '#lib/common/types';
 import { has } from '#lib/utilities/command-permissions';
@@ -18,7 +18,7 @@ export class Handler extends InteractionHandler {
 
 		const canRun = await has(interaction, 'resolve');
 		if (!canRun) {
-			const content = getSupportedUserLanguageT(interaction)('interaction-handlers/suggestions:missingResolvePermissions');
+			const content = resolveUserT(interaction)('interaction-handlers/suggestions:missingResolvePermissions');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -32,7 +32,7 @@ export class Handler extends InteractionHandler {
 	}
 
 	private async handleArchive(interaction: InteractionHandler.ButtonInteraction, settings: Guild, id: number) {
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 
 		const result = await useArchive(interaction, { settings });
 		if (result.isErr()) {
@@ -54,7 +54,7 @@ export class Handler extends InteractionHandler {
 	}
 
 	private handleResolve(interaction: Interaction, id: IntegerString, status: Status) {
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const title = t('interaction-handlers/suggestions:modalTitle', { id });
 		const information = this.getResolveModalInformation(status);
 		return interaction.showModal({
@@ -109,7 +109,7 @@ export class Handler extends InteractionHandler {
 	private async handleThread(interaction: InteractionHandler.ButtonInteraction, idString: string) {
 		const threadResult = await useThread(interaction, idString);
 		if (threadResult.isErr()) {
-			const content = getSupportedUserLanguageT(interaction)(threadResult.unwrapErr());
+			const content = resolveUserT(interaction)(threadResult.unwrapErr());
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -125,7 +125,7 @@ export class Handler extends InteractionHandler {
 			this.container.api.channels.editMessage(interaction.channel.id, interaction.message.id, { components })
 		);
 
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const key = patchResult.isOk()
 			? 'interaction-handlers/suggestions:threadMessageUpdateSuccess'
 			: 'interaction-handlers/suggestions:threadMessageUpdateFailure';

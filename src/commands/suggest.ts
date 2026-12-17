@@ -1,7 +1,7 @@
 import { Result } from '@sapphire/result';
 import { cutText, isNullishOrEmpty } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterMessageCommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, applyNameLocalizedBuilder, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, applyNameLocalizedBuilder, resolveUserT } from '@skyra/http-framework-i18n';
 import { InteractionContextType, MessageFlags, PermissionFlagsBits, type RESTPostAPIChannelMessageJSONBody } from 'discord-api-types/v10';
 import { EmptyMentions } from '#lib/common/constants';
 import { createSuggestion, getUserData, useEmbedContent, usePlainContent } from '#lib/utilities/suggestion-utilities';
@@ -27,7 +27,7 @@ export class UserCommand extends Command {
 	public messageContextRun(interaction: Command.MessageInteraction, options: TransformedArguments.Message) {
 		const input = options.message.content;
 		if (isNullishOrEmpty(input)) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:rePostNoContent');
+			const content = resolveUserT(interaction)('commands/suggest:rePostNoContent');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -42,27 +42,27 @@ export class UserCommand extends Command {
 
 		// If the suggestion does not exist, return early:
 		if (suggestion === null) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyDoesNotExist');
+			const content = resolveUserT(interaction)('commands/suggest:modifyDoesNotExist');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		// If the suggestion was made by a different author, return early:
 		const userId = BigInt(interaction.user.id);
 		if (suggestion.authorId !== userId) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyMismatchingAuthor');
+			const content = resolveUserT(interaction)('commands/suggest:modifyMismatchingAuthor');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		// If the suggestion was archived, return early:
 		if (suggestion.archivedAt !== null) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyArchived');
+			const content = resolveUserT(interaction)('commands/suggest:modifyArchived');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		// If the suggestion was already replied to, its contents become immutable to avoid changing the contents after
 		// a decision. As such, return early:
 		if (suggestion.repliedAt !== null) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyReplied');
+			const content = resolveUserT(interaction)('commands/suggest:modifyReplied');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -74,7 +74,7 @@ export class UserCommand extends Command {
 
 		// If the settings were deleted or the channel not configured, everything becomes readonly. As such, return early:
 		if (!settings?.channel) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:newNotConfigured');
+			const content = resolveUserT(interaction)('commands/suggest:newNotConfigured');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -90,7 +90,7 @@ export class UserCommand extends Command {
 				data: { archivedAt: new Date() }
 			});
 
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifyMessageDeleted');
+			const content = resolveUserT(interaction)('commands/suggest:modifyMessageDeleted');
 			return response.update({ content });
 		}
 
@@ -105,7 +105,7 @@ export class UserCommand extends Command {
 		}
 		await this.container.api.channels.editMessage(message.channel_id, message.id, data);
 
-		const content = getSupportedUserLanguageT(interaction)('commands/suggest:modifySuccess', { id });
+		const content = resolveUserT(interaction)('commands/suggest:modifySuccess', { id });
 		return response.update({ content });
 	}
 }

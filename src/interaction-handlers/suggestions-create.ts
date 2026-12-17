@@ -1,17 +1,17 @@
 import { ActionRowBuilder, TextInputBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { resolveUserT } from '@skyra/http-framework-i18n';
 import { MessageFlags, TextInputStyle } from 'discord-api-types/v10';
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ButtonInteraction) {
 		const settings = await this.container.prisma.guild.findFirst({ where: { id: BigInt(interaction.guildId!) }, select: { channel: true } });
 		if (!settings?.channel) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:newNotConfigured');
+			const content = resolveUserT(interaction)('commands/suggest:newNotConfigured');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const row = new ActionRowBuilder<TextInputBuilder>().addComponents(
 			new TextInputBuilder()
 				.setCustomId('content')

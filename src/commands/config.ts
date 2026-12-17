@@ -4,7 +4,7 @@ import { Duration, Time } from '@sapphire/duration';
 import { err, ok, Result } from '@sapphire/result';
 import { isNullish, isNullishOrZero } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterSubcommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedUserLanguageT, type LocaleTFunction } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveUserT, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import { ChannelType, InteractionContextType, MessageFlags, PermissionFlagsBits } from 'discord-api-types/v10';
 import { getTextFormat, parse, type SerializedEmoji } from '#lib/utilities/serialized-emoji';
 
@@ -132,7 +132,7 @@ export class UserCommand extends Command {
 	private viewGenerateContent(interaction: Command.ChatInputInteraction, settings?: Partial<Guild> | null) {
 		settings ??= {};
 
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const bool = [inlineCode(t('shared:disabled')), inlineCode(t('shared:enabled'))];
 
 		const channel = settings.channel ? channelMention(settings.channel.toString()) : inlineCode(t('shared:unset'));
@@ -179,10 +179,10 @@ export class UserCommand extends Command {
 		);
 
 		const content = result.match({
-			ok: () => getSupportedUserLanguageT(interaction)('commands/config:editSuccess'),
+			ok: () => resolveUserT(interaction)('commands/config:editSuccess'),
 			err: (error) => {
 				this.container.logger.error(error);
-				return getSupportedUserLanguageT(interaction)('commands/config:editFailure');
+				return resolveUserT(interaction)('commands/config:editFailure');
 			}
 		});
 
@@ -192,14 +192,14 @@ export class UserCommand extends Command {
 	private parseReactionsString(interaction: Command.ChatInputInteraction, input: string) {
 		const reactions = input.split(UserCommand.CooldownSeparator);
 		if (reactions.length > 3) {
-			return Result.err(getSupportedUserLanguageT(interaction)('commands/config:editReactionsInvalidAmount'));
+			return Result.err(resolveUserT(interaction)('commands/config:editReactionsInvalidAmount'));
 		}
 
 		const entries: string[] = [];
 		for (const reaction of reactions) {
 			const parsed = parse(reaction);
 			if (parsed === null) {
-				return err(getSupportedUserLanguageT(interaction)('commands/config:editReactionsInvalidEmoji', { value: reaction }));
+				return err(resolveUserT(interaction)('commands/config:editReactionsInvalidEmoji', { value: reaction }));
 			}
 
 			entries.push(parsed);
@@ -211,10 +211,10 @@ export class UserCommand extends Command {
 	private parseCooldownString(interaction: Command.ChatInputInteraction, input: string) {
 		const { offset } = new Duration(input);
 		if (!Number.isInteger(offset)) {
-			return err(getSupportedUserLanguageT(interaction)('commands/config:editCooldownInvalidDuration', { value: input }));
+			return err(resolveUserT(interaction)('commands/config:editCooldownInvalidDuration', { value: input }));
 		}
-		if (offset < Time.Second) return err(getSupportedUserLanguageT(interaction)('commands/config:editCooldownDurationTooShort'));
-		if (offset > Time.Hour * 6) return err(getSupportedUserLanguageT(interaction)('commands/config:editCooldownDurationTooLong'));
+		if (offset < Time.Second) return err(resolveUserT(interaction)('commands/config:editCooldownDurationTooShort'));
+		if (offset > Time.Hour * 6) return err(resolveUserT(interaction)('commands/config:editCooldownDurationTooLong'));
 
 		return ok(offset);
 	}

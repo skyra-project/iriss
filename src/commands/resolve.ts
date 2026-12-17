@@ -1,7 +1,7 @@
 import { hideLinkEmbed, hyperlink } from '@discordjs/builders';
 import { Result } from '@sapphire/result';
 import { Command, RegisterCommand, RegisterSubcommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT, type LocaleKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT, resolveUserT, type LocaleKey } from '@skyra/http-framework-i18n';
 import { InteractionContextType, MessageFlags, PermissionFlagsBits } from 'discord-api-types/v10';
 import { Status } from '#lib/utilities/id-creator';
 import { url } from '#lib/utilities/message';
@@ -21,7 +21,7 @@ export class UserCommand extends Command {
 	public async handleArchive(interaction: Command.ChatInputInteraction, options: ArchiveOptions) {
 		const result = await this.getInformation(interaction, options.id);
 		if (result.isErr()) {
-			const content = getSupportedUserLanguageT(interaction)(result.unwrapErr());
+			const content = resolveUserT(interaction)(result.unwrapErr());
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -31,7 +31,7 @@ export class UserCommand extends Command {
 		const { id, guildId } = data.suggestion;
 		await this.container.prisma.suggestion.update({ where: { id_guildId: { id, guildId } }, data: { archivedAt: new Date() } });
 
-		const content = getSupportedUserLanguageT(interaction)('commands/resolve:archiveSuccess', {
+		const content = resolveUserT(interaction)('commands/resolve:archiveSuccess', {
 			id: hyperlink(`#${options.id}`, hideLinkEmbed(url(data.guildId, data.message.channel_id, data.message.id)))
 		});
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
@@ -67,17 +67,17 @@ export class UserCommand extends Command {
 	private async sharedHandler(interaction: Command.ChatInputInteraction, options: ReplyOptions, action: Status) {
 		const result = await this.getInformation(interaction, options.id);
 		if (result.isErr()) {
-			const content = getSupportedUserLanguageT(interaction)(result.unwrapErr());
+			const content = resolveUserT(interaction)(result.unwrapErr());
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		const { message, settings, guildId } = result.unwrap();
-		const input = options.response ?? getSupportedLanguageT(interaction)('commands/resolve:noReason');
+		const input = options.response ?? resolveT(interaction)('commands/resolve:noReason');
 		const body = await useMessageUpdate(interaction, message, action, input, settings);
 		const updateResult = await Result.fromAsync(this.container.api.channels.editMessage(message.channel_id, message.id, body));
 
 		const key = updateResult.isOk() ? 'commands/resolve:success' : 'commands/resolve:failure';
-		const content = getSupportedUserLanguageT(interaction)(key, {
+		const content = resolveUserT(interaction)(key, {
 			id: hyperlink(`#${options.id}`, url(guildId, message.channel_id, message.id))
 		});
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });

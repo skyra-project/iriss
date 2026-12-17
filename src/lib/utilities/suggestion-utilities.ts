@@ -12,7 +12,7 @@ import {
 	type Interaction,
 	type Interactions
 } from '@skyra/http-framework';
-import { getSupportedLanguageT, getSupportedUserLanguageT, type LocaleKey, type LocaleTFunction } from '@skyra/http-framework-i18n';
+import { resolveT, resolveUserT, type LocaleKey, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import {
 	ButtonStyle,
 	ChannelType,
@@ -44,7 +44,7 @@ export async function createSuggestion(
 	const guildId = BigInt(interaction.guild_id!);
 	const settings = await container.prisma.guild.findUnique({ where: { id: guildId } });
 	if (!settings?.channel) {
-		const content = getSupportedUserLanguageT(interaction)('commands/suggest:newNotConfigured');
+		const content = resolveUserT(interaction)('commands/suggest:newNotConfigured');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 
@@ -61,7 +61,7 @@ export async function createSuggestion(
 	try {
 		const cooldown = await checkOrSetRateLimit(settings, interaction.user.id);
 		if (cooldown !== null) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:cooldown', {
+			const content = resolveUserT(interaction)('commands/suggest:cooldown', {
 				time: time(millisecondsToSeconds(Date.now() + cooldown), TimestampStyles.LongTime)
 			});
 			return response.update({ content });
@@ -75,7 +75,7 @@ export async function createSuggestion(
 
 		const postResult = await Result.fromAsync(container.api.channels.createMessage(settings.channel.toString(), body));
 		if (postResult.isErr()) {
-			const content = getSupportedUserLanguageT(interaction)('commands/suggest:newFailedToSend', {
+			const content = resolveUserT(interaction)('commands/suggest:newFailedToSend', {
 				channel: channelMention(settings.channel.toString())
 			});
 			return response.update({ content });
@@ -92,7 +92,7 @@ export async function createSuggestion(
 		queue.shift();
 	}
 
-	const t = getSupportedUserLanguageT(interaction);
+	const t = resolveUserT(interaction);
 	const errors: string[] = [];
 
 	if (settings.reactions.length) {
@@ -105,7 +105,7 @@ export async function createSuggestion(
 		result.inspect((value) => value.memberAddResult.inspectErr((error) => errors.push(t(error)))).inspectErr((error) => errors.push(t(error)));
 	}
 
-	const header = getSupportedUserLanguageT(interaction)('commands/suggest:newSuccess', { id });
+	const header = resolveUserT(interaction)('commands/suggest:newSuccess', { id });
 	const details = errors.length === 0 ? '' : `\n\n- ${errors.join('\n- ')}`;
 
 	const content = header + details;
@@ -170,7 +170,7 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 	if (!settings.buttons) return components;
 
 	const id = makeIntegerString(data.id);
-	const t = getSupportedLanguageT(interaction);
+	const t = resolveT(interaction);
 	const manageRow: MessageComponent = {
 		type: ComponentType.ActionRow,
 		components: [
@@ -235,7 +235,7 @@ function makeComponents(interaction: Interaction, settings: Guild, data: Message
 }
 
 function makeEmbedMessage(interaction: Interaction, data: MessageData): RESTPostAPIChannelMessageJSONBody {
-	const name = getSupportedLanguageT(interaction)('commands/suggest:newMessageEmbedTitle', data);
+	const name = resolveT(interaction)('commands/suggest:newMessageEmbedTitle', data);
 	const embed = new EmbedBuilder()
 		.setColor(SuggestionStatusColors.Unresolved)
 		.setAuthor({ name, iconURL: data.user.avatar })
@@ -244,7 +244,7 @@ function makeEmbedMessage(interaction: Interaction, data: MessageData): RESTPost
 }
 
 function makeContentMessage(interaction: Interaction, data: MessageData): RESTPostAPIChannelMessageJSONBody {
-	const content = getSupportedLanguageT(interaction)('commands/suggest:newMessageContent', data);
+	const content = resolveT(interaction)('commands/suggest:newMessageContent', data);
 	return { content };
 }
 
@@ -480,7 +480,7 @@ function useMessageUpdateContent(interaction: Interactions.Any, message: APIMess
 	input = usePlainContent(input);
 
 	const { user } = interaction;
-	const header = getSupportedLanguageT(interaction)(makeHeader(action), { tag: getTag(user), time: time() });
+	const header = resolveT(interaction)(makeHeader(action), { tag: getTag(user), time: time() });
 	const formattedHeader = `${bold(header)}:\n`;
 	const { content } = message;
 	if (settings.displayUpdateHistory) {
@@ -496,7 +496,7 @@ async function useMessageUpdateEmbed(interaction: Interactions.Any, message: API
 	input = await useEmbedContent(input, settings.id, settings.channel ?? ensure(interaction.channel?.id));
 
 	const { user } = interaction;
-	const header = getSupportedLanguageT(interaction)(makeHeader(action), { tag: getTag(user), time: time() });
+	const header = resolveT(interaction)(makeHeader(action), { tag: getTag(user), time: time() });
 	const [embed] = message.embeds;
 
 	const fields = settings.displayUpdateHistory //
