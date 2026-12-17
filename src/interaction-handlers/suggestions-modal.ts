@@ -1,12 +1,12 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import type { Get, Id, Values } from '#lib/utilities/id-creator';
-import { url } from '#lib/utilities/message';
-import { useMessageUpdate } from '#lib/utilities/suggestion-utilities';
 import { hyperlink, inlineCode } from '@discordjs/builders';
 import { Result } from '@sapphire/result';
 import { InteractionHandler } from '@skyra/http-framework';
 import { resolveUserKey } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import type { Get, Id, Values } from '#lib/utilities/id-creator';
+import { url } from '#lib/utilities/message';
+import { useMessageUpdate } from '#lib/utilities/suggestion-utilities';
 
 type IdParserResult = Values<Get<Id.SuggestionsModal>>;
 

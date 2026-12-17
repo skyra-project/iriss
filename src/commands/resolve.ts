@@ -1,12 +1,12 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { Status } from '#lib/utilities/id-creator';
-import { url } from '#lib/utilities/message';
-import { useArchive, useMessageUpdate } from '#lib/utilities/suggestion-utilities';
 import { hideLinkEmbed, hyperlink } from '@discordjs/builders';
 import { Result } from '@sapphire/result';
 import { Command, RegisterCommand, RegisterSubcommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder, resolveKey, resolveUserKey } from '@skyra/http-framework-i18n';
 import { InteractionContextType, MessageFlags, PermissionFlagsBits } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { Status } from '#lib/utilities/id-creator';
+import { url } from '#lib/utilities/message';
+import { useArchive, useMessageUpdate } from '#lib/utilities/suggestion-utilities';
 
 @RegisterCommand((builder) =>
 	applyLocalizedBuilder(builder, LanguageKeys.Commands.Resolve.RootName, LanguageKeys.Commands.Resolve.RootDescription) //

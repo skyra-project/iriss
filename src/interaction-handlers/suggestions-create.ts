@@ -1,8 +1,8 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { ActionRowBuilder, TextInputBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
 import { getSupportedUserLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
 import { MessageFlags, TextInputStyle } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ButtonInteraction) {

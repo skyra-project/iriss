@@ -1,12 +1,12 @@
-import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { getRegisteredCommand } from '#lib/utilities/command-permissions';
 import { ActionRowBuilder, ButtonBuilder, EmbedBuilder, channelMention, chatInputApplicationCommandMention, userMention } from '@discordjs/builders';
 import { isNullish } from '@sapphire/utilities';
 import { envParseString } from '@skyra/env-utilities';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
 import { ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
+import { BrandingColors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { getRegisteredCommand } from '#lib/utilities/command-permissions';
 
 const Root = LanguageKeys.Commands.PostGuide;
 

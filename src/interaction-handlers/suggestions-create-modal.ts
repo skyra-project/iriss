@@ -1,9 +1,9 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { createSuggestion, getUserData } from '#lib/utilities/suggestion-utilities';
 import { cutText, isNullishOrEmpty } from '@sapphire/utilities';
 import { InteractionHandler } from '@skyra/http-framework';
 import { resolveUserKey } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { createSuggestion, getUserData } from '#lib/utilities/suggestion-utilities';
 
 export class Handler extends InteractionHandler {
 	public run(interaction: InteractionHandler.ModalInteraction) {

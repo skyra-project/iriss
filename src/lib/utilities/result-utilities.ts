@@ -1,7 +1,7 @@
-import { Tagged } from '#lib/common/tagged';
 import { DiscordAPIError } from '@discordjs/rest';
 import { Option, Result } from '@sapphire/result';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
+import { Tagged } from '#lib/common/tagged';
 
 export const ErrorCodes = RESTJSONErrorCodes;
 export type ErrorCode = RESTJSONErrorCodes;

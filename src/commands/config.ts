@@ -1,5 +1,3 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { getTextFormat, parse, type SerializedEmoji } from '#lib/utilities/serialized-emoji';
 import { channelMention, inlineCode } from '@discordjs/builders';
 import type { Guild } from '@prisma/client';
 import { Duration, Time } from '@sapphire/duration';
@@ -14,6 +12,8 @@ import {
 	type TFunction
 } from '@skyra/http-framework-i18n';
 import { ChannelType, InteractionContextType, MessageFlags, PermissionFlagsBits } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { getTextFormat, parse, type SerializedEmoji } from '#lib/utilities/serialized-emoji';
 
 const Root = LanguageKeys.Commands.Config;
 
