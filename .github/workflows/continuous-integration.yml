@@ -42,5 +42,7 @@ jobs:
         run: yarn --immutable
       - name: Generate Prisma
         run: yarn prisma:generate
+      - name: Typecheck
+        run: yarn typecheck
       - name: Build code
         run: yarn build
