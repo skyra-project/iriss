@@ -51,7 +51,7 @@
 		"@types/node": "^24.10.1",
 		"cz-conventional-changelog": "^3.3.0",
 		"eslint-config-neon": "^0.5.4",
-		"lint-staged": "^16.0.0",
+		"lint-staged": "^17.7.0",
 		"oxfmt": "^0.81.0",
 		"oxlint": "^1.96.0",
 		"oxlint-tsgolint": "^7.0.2009",
