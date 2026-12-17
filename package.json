@@ -20,7 +20,7 @@
 		"lint": "oxlint --type-aware --fix src",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
-		"build:types": "node node_modules/@skyra/i18next-type-generator/dist/cli.mjs src/locales/en-US src/lib/types/i18next.d.ts --format oxfmt",
+		"build:types": "node node_modules/@skyra/i18next-type-generator/dist/cli.mjs --format oxfmt --quiet src/locales/en-US src/lib/types/i18next.d.ts",
 		"typecheck": "yarn build:types --check && tsc -p src --noEmit",
 		"update": "yarn upgrade-interactive"
 	},
