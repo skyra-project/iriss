@@ -1597,11 +1597,14 @@ __metadata:
   languageName: node
   linkType: soft
 
-"@skyra/i18next-type-generator@link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator::locator=%40skyra%2Firiss%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@skyra/i18next-type-generator@link:/D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator::locator=%40skyra%2Firiss%40workspace%3A."
+"@skyra/i18next-type-generator@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@skyra/i18next-type-generator@npm:1.0.0"
+  bin:
+    i18next-type-generator: dist/cli.mjs
+  checksum: 10/c61331c836f31cceb694be09707b85fad64d8b57d2c58b5fedfe3b17007c480369658334c42834c6aa8d5c8d7c87145e92e64291a13afd18c5ae8c182763a8fd
   languageName: node
-  linkType: soft
+  linkType: hard
 
 "@skyra/iriss@workspace:.":
   version: 0.0.0-use.local
@@ -1623,7 +1626,7 @@ __metadata:
     "@skyra/env-utilities": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/env-utilities"
     "@skyra/http-framework": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework"
     "@skyra/http-framework-i18n": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/http-framework-i18n"
-    "@skyra/i18next-type-generator": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator"
+    "@skyra/i18next-type-generator": "npm:^1.0.0"
     "@skyra/logger": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/logger"
     "@skyra/shared-http-pieces": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/shared-http-pieces"
     "@skyra/start-banner": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/start-banner"

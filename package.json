@@ -51,7 +51,7 @@
 		"@commitlint/config-conventional": "^20.0.0",
 		"@sapphire/pieces": "5.0.2",
 		"@sapphire/ts-config": "^5.0.1",
-		"@skyra/i18next-type-generator": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator",
+		"@skyra/i18next-type-generator": "^1.0.0",
 		"@types/gradient-string": "^1.1.6",
 		"@types/node": "^26.6.11",
 		"cz-conventional-changelog": "^3.3.0",
