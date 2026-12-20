@@ -46,7 +46,7 @@
 	"devDependencies": {
 		"@commitlint/cli": "^20.1.0",
 		"@commitlint/config-conventional": "^20.0.0",
-		"@sapphire/ts-config": "^5.0.1",
+		"@sapphire/ts-config": "^6.0.0",
 		"@types/gradient-string": "^1.1.6",
 		"@types/node": "^24.10.1",
 		"cz-conventional-changelog": "^3.3.0",
