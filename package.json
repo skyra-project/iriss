@@ -23,39 +23,39 @@
 		"update": "yarn upgrade-interactive"
 	},
 	"dependencies": {
-		"@discordjs/builders": "^1.10.1",
+		"@discordjs/builders": "^1.16.0",
 		"@discordjs/collection": "^2.1.1",
-		"@discordjs/core": "^2.0.1",
-		"@prisma/client": "^6.6.0",
+		"@discordjs/core": "^2.8.0",
+		"@prisma/client": "^6.19.3",
 		"@sapphire/async-queue": "^1.5.5",
 		"@sapphire/duration": "^1.2.0",
-		"@sapphire/result": "^2.7.2",
-		"@sapphire/utilities": "^3.18.2",
-		"@skyra/env-utilities": "^2.0.0",
-		"@skyra/http-framework": "^2.2.0",
-		"@skyra/http-framework-i18n": "^1.2.0",
-		"@skyra/logger": "^2.0.3",
-		"@skyra/shared-http-pieces": "^1.2.2",
-		"@skyra/start-banner": "^2.0.1",
+		"@sapphire/result": "^2.8.0",
+		"@sapphire/utilities": "^3.18.3",
+		"@skyra/env-utilities": "^2.0.1",
+		"@skyra/http-framework": "^2.2.1",
+		"@skyra/http-framework-i18n": "^1.2.1",
+		"@skyra/logger": "^2.0.4",
+		"@skyra/shared-http-pieces": "^1.2.3",
+		"@skyra/start-banner": "^2.0.2",
 		"discord-api-types": "^0.37.100",
 		"gradient-string": "^3.0.0",
-		"ioredis": "^5.6.1",
-		"limax": "^4.1.0",
-		"tslib": "^2.8.1"
+		"ioredis": "^5.11.1",
+		"limax": "^4.2.3",
+		"tslib": "^2.9.1"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^20.1.0",
-		"@commitlint/config-conventional": "^20.0.0",
-		"@sapphire/ts-config": "^5.0.1",
+		"@commitlint/cli": "^20.5.3",
+		"@commitlint/config-conventional": "^20.5.3",
+		"@sapphire/ts-config": "^5.0.3",
 		"@types/gradient-string": "^1.1.6",
-		"@types/node": "^24.10.1",
+		"@types/node": "^24.19.5",
 		"cz-conventional-changelog": "^3.3.0",
 		"eslint-config-neon": "^0.5.4",
-		"lint-staged": "^16.0.0",
-		"oxfmt": "^0.81.0",
-		"oxlint": "^1.96.0",
-		"oxlint-tsgolint": "^7.0.2009",
-		"prisma": "^6.6.0",
+		"lint-staged": "^16.4.0",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"oxlint-tsgolint": "^7.1.2000",
+		"prisma": "^6.19.3",
 		"typescript": "~6.0.3"
 	},
 	"resolutions": {
@@ -81,7 +81,7 @@
 		"node": ">=26"
 	},
 	"volta": {
-		"node": "26.14.0"
+		"node": "26.15.1"
 	},
-	"packageManager": "yarn@4.9.0"
+	"packageManager": "yarn@4.19.0"
 }
